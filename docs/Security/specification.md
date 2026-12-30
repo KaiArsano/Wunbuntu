@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-SEC-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed; mandatory baseline |
 | Owner | Security authority / project maintainer |
 | Approver | Project maintainer |
