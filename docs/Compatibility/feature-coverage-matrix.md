@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Document ID | WUN-COMP-001 |
+| Document ID | WUN-MATRIX-001 |
 | Version | 0.1.0 |
 | Status | Proposed baseline |
 | Owner | Project maintainer |
@@ -27,6 +27,8 @@ It does **not** mean:
 - claiming feature parity solely because an upstream component has a similar name.
 
 Feature equivalence is assessed at the documented user-workflow and platform-contract level. Where a Windows-specific mechanism has no appropriate Linux equivalent, the matrix identifies an alternative, a compatibility boundary, or an explicit non-goal.
+
+This baseline covers a desktop distribution based on Ubuntu/Kubuntu. It does not claim to replace every Ubuntu product family, including Ubuntu Server, Ubuntu Core, cloud images or specialized IoT platforms. Those require separate product requirements and support commitments.
 
 ## 3. Status and ownership vocabulary
 
@@ -54,6 +56,28 @@ Primary ownership:
 - KDE Plasma, KWin, Qt/KDE Frameworks, desktop settings, portals and desktop applications: upstream KDE and associated projects, configured and integrated by Wunbuntu.
 - Wunbuntu shell configuration, original artwork, branded first-run flow, settings integration, update/recovery UX, product policies, AI platform, scoped service interfaces and verification: Wunbuntu-owned.
 - Flatpak/Flathub, Snap, third-party repositories, external identity providers, proprietary drivers, cloud services and model providers: third-party or conditional dependencies subject to explicit policy and provenance.
+
+## 4.1 Familiar Windows and Ubuntu workflow mapping
+
+The following names are comparison shorthand only. The Linux component listed is the proposed implementation boundary, not a claim that the internal implementation is identical.
+
+| Familiar workflow / product area | Wunbuntu direction | Boundary |
+|---|---|---|
+| Windows Start menu and taskbar | KDE Plasma launcher, panel, pinned apps and search | Configure and integrate Plasma; original Wunbuntu design |
+| Windows File Explorer | KDE file manager and Linux filesystem tools | Linux permissions, mounts and formats; no NTFS-only assumptions |
+| Windows Task Manager | KDE System Monitor and supported process/service tools | Linux process and service model |
+| Snap Layouts and virtual desktops | KWin window management and Plasma workspaces | Supported Wayland/KWin workflows, not identical proprietary behaviour |
+| Windows Settings / Control Panel | Coherent Wunbuntu settings entry points backed by KDE and Ubuntu settings | Avoid duplicate settings authorities |
+| Microsoft Store | Discover/configured application catalogue with APT, Flatpak and any required Snap sources | Source and publisher provenance must remain visible |
+| Windows Update | Supported Ubuntu package/update mechanisms and Wunbuntu update UX | No replacement package resolver |
+| BitLocker | Linux disk encryption using supported LUKS mechanisms; TPM-backed unlock only when validated | Encryption and TPM support are hardware/installer dependent |
+| Windows Hello | Supported Linux biometric integration where available | Conditional hardware and fallback authentication |
+| Remote Desktop | Supported Linux remote-desktop stack and protocols | Must be authenticated and disabled or secured by default |
+| WSL / Hyper-V developer workflows | Native Linux user space; optional KVM/libvirt virtualization | No claim to reproduce WSL or Hyper-V APIs |
+| Win32, COM, WinRT and Windows kernel drivers | No native compatibility promise | Separate optional application compatibility work; Windows kernel drivers are out of scope |
+| Windows Defender and Windows Security | Layered Linux security: updates, permissions, AppArmor, firewall, sandboxing, encryption and audit | No claim of identical detection engine or Windows security policy |
+| OneDrive and Microsoft account services | Optional provider integrations and local-first accounts | Third-party providers and enterprise identity are not first-release requirements |
+| Copilot-style assistant workflows | Wunbuntu-owned scoped AI assistant and policy broker | AI actions require user approval; core OS works without AI |
 
 ## 5. Capability matrix
 
@@ -96,7 +120,7 @@ The matrix uses stable capability IDs. Linked subsystem specifications contain d
 | WUN-COMP-026 | Screenshot, screen recording and screen-capture permissions | MUST | UPSTREAM + WUN | Supported capture utility and Wayland portal/permission integration | Apps + Security; capture tests |
 | WUN-COMP-027 | Archive creation and extraction | MUST | UPSTREAM | Common archive formats through maintained applications/libraries | Apps; format tests |
 | WUN-COMP-028 | Terminal and command-line access | MUST | UPSTREAM + WUN | Supported Linux terminal and shell; no promise of Windows CMD/PowerShell compatibility | Apps + Runtime; terminal tests |
-| WUN-COMP-029 | System monitor and process inspection | MUST | UPSTREAM + WUN | Discoverable resource/process monitoring with privilege-aware controls | Admin + UI; process visibility tests |
+| WUN-COMP-029 | Task Manager-equivalent resource and process inspection | MUST | UPSTREAM + WUN | Discoverable resource/process monitoring with privilege-aware controls | Admin + UI; process visibility tests |
 | WUN-COMP-030 | Desktop widgets and configurable panels | SHOULD | UPSTREAM + WUN | Supported Plasma widgets/panels with curated defaults and safe configuration | UI; configuration tests |
 
 ### 5.3 Accessibility, input and localization
@@ -179,7 +203,7 @@ The matrix uses stable capability IDs. Linked subsystem specifications contain d
 | WUN-COMP-084 | Login, authentication, lock and session policies | MUST | UPSTREAM + WUN | PAM and supported display/session stack; clear local-first account policy | Runtime + Security; authentication tests |
 | WUN-COMP-085 | Biometric authentication | CONDITIONAL | UPSTREAM + WUN | Enable only where supported hardware and maintained Linux authentication integration exist | Drivers + Security; device tests |
 | WUN-COMP-086 | Credential store, keyring and secret handling | MUST | UPSTREAM + WUN | Supported Linux secret-storage mechanisms; no secrets in model prompts or logs by default | Security + Storage; secret tests |
-| WUN-COMP-087 | Disk and removable-data encryption | MUST | UPSTREAM + WUN | LUKS2-backed installation target and documented removable-media policy; hardware-backed unlock is conditional | Storage + Installation + Security; encryption tests |
+| WUN-COMP-087 | System-disk encryption and encrypted removable-media handling | MUST | UPSTREAM + WUN | LUKS2-backed installation target and support for upstream-supported encrypted removable volumes; creating encrypted removable media is an explicit user action; hardware-backed unlock is conditional | Storage + Installation + Security; encryption tests |
 | WUN-COMP-088 | Firewall and network access controls | MUST | UPSTREAM + WUN | Supported host firewall defaults, discoverable configuration and safe status | Security + Network; rule tests |
 | WUN-COMP-089 | Application sandboxing and permissions | MUST | UPSTREAM + WUN | Flatpak sandbox and portals; review permissions and warn about broad access | Apps + Security; negative tests |
 | WUN-COMP-090 | System integrity and boot trust | MUST | UPSTREAM + WUN | Secure Boot support where hardware/keys permit; verified package/release provenance | Boot + Security + Build; signature tests |
