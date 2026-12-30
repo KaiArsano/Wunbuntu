@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-UI-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Desktop experience |
 | Approver | Project maintainer |
