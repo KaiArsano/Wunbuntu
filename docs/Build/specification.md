@@ -118,3 +118,24 @@ Build subsystem acceptance requires a clean-checkout build; manifest and checksu
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial build and release specification | Proposed |
+
+
+## 11. Installation-image and release requirements
+
+The image pipeline supplies WUN-COMP-001 through WUN-COMP-010 and the [installation specification](../Installation/specification.md). The release process must not assume that a successful root-filesystem build implies a safe installer.
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-BUILD-010 | Every published image MUST be accompanied by architecture, source revision, package manifest, checksum, SBOM and verifiable provenance/signature information. | Must | Release bundle audit |
+| WUN-BUILD-011 | Image CI MUST test the actual install media and installed target, not only boot a prebuilt root filesystem. | Must | End-to-end installer CI report |
+| WUN-BUILD-012 | The release pipeline MUST test the advertised Secure Boot, encryption, recovery and installation modes in an explicitly declared QEMU/physical matrix. | Must | Install/boot security report |
+| WUN-BUILD-013 | Build and installer test evidence MUST be attached to the exact source commit and image digest being released. | Must | Provenance verification |
+| WUN-BUILD-014 | A release MUST be blocked when its package manifest contains unapproved source changes, unresolved critical provenance failures or missing mandatory install evidence. | Must | Release gate test |
+
+Reproducibility claims must state their achieved level from Section 5.6. Pinned inputs and a successful repeat build do not by themselves demonstrate bit-for-bit reproducibility.
+
+## 12. Change history addendum
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Added installer-media and release-evidence gates | Proposed |
