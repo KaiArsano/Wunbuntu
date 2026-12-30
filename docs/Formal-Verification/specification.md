@@ -82,13 +82,6 @@ A proof is accepted only when the Dafny verifier exits successfully on the pinne
 - [QA](../QA/specification.md)
 - [Roadmap](../Roadmap/phase-plan.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial Dafny formalization plan | Proposed |
-
-
 ## 11. Capability traceability and proof boundaries
 
 Formal work is selected from stable requirements in the [capability matrix](../Compatibility/feature-coverage-matrix.md) and subsystem documents. The matrix itself is not a proof obligation, and it is neither necessary nor meaningful to formalize every inherited Linux/KDE capability in Dafny.
@@ -109,8 +102,9 @@ Formal work is selected from stable requirements in the [capability matrix](../C
 | WUN-FORMAL-008 | Formal verification effort MUST prioritize Wunbuntu-owned security-critical policies and MUST NOT claim to prove inherited Linux/KDE subsystems without a separate verified refinement scope. | Must | Formal-methods review |
 | WUN-FORMAL-009 | A model-to-code mapping MUST identify implementation files, API boundaries, assumptions and tests; the mapping must be reviewed independently. | Must | Refinement/traceability review |
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial Dafny formalization plan | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Connected assurance candidates to stable capability and installation requirements | Proposed |
