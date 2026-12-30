@@ -71,3 +71,28 @@ Test normal updates, interrupted updates, failed package configuration, previous
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial admin and recovery specification | Proposed |
+
+
+## 11. Administration and support requirements
+
+The device-management, settings, diagnostics and support workflows in WUN-COMP-004 through WUN-COMP-007 and WUN-COMP-091 through WUN-COMP-096 are linked to the [capability matrix](../Compatibility/feature-coverage-matrix.md).
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-ADM-007 | Common system configuration MUST be discoverable through supported settings for display, audio, input, network, Bluetooth, power, accounts, applications, updates, privacy and accessibility. | Must | Settings coverage audit |
+| WUN-ADM-008 | The product MUST expose useful system, process, storage, device and service diagnostics without requiring users to interpret raw logs for common cases. | Should | User-task and fault-diagnosis tests |
+| WUN-ADM-009 | Diagnostic bundles MUST be previewable and redacted; sharing them externally MUST require explicit user action. | Must | Sensitive-data audit |
+| WUN-ADM-010 | Update workflows MUST disclose package scope, source, restart need and failure/recovery state. | Must | Update UX and fault tests |
+| WUN-ADM-011 | Recovery guidance MUST distinguish previous-kernel boot, package repair, filesystem recovery, backup restore and full reinstall. | Must | Recovery documentation and exercise |
+| WUN-ADM-012 | The release MUST publish a support lifecycle, security-update policy, upgrade path and end-of-support notice. | Must | Release-policy review |
+| WUN-ADM-013 | Device settings MUST report unsupported hardware capability rather than present nonfunctional or misleading controls. | Must | Device/settings compatibility tests |
+| WUN-ADM-014 | Administrative actions MUST use the authenticated OS authorization model and preserve an audit record appropriate to their sensitivity. | Must | Authorization and audit tests |
+| WUN-ADM-015 | Optional enterprise enrollment, central policy, remote management and kiosk functions MUST remain disabled and out of first-release claims until separately approved and tested. | Must | Build/profile and release-scope review |
+
+The initial desktop is local-first and single-device oriented. Centralized fleet management, directory integration and enterprise provisioning are optional extensions, not consequences of having ordinary Linux user/group administration.
+
+## 12. Change history addendum
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Added settings coverage, diagnostics and support-lifecycle requirements | Proposed |
