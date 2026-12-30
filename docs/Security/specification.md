@@ -95,13 +95,6 @@ Security acceptance requires a threat model; privilege and data-flow diagrams; e
 - [Formal verification](../Formal-Verification/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial security and AI trust baseline | Proposed |
-
-
 ## 11. Platform security completeness requirements
 
 The security expectations in WUN-COMP-083 through WUN-COMP-096 are part of the [capability matrix](../Compatibility/feature-coverage-matrix.md). Linux-native mechanisms must be selected and tested at their real trust boundaries; a Windows product feature name must not be copied into a claim of equivalent Linux protection.
@@ -123,8 +116,9 @@ The security expectations in WUN-COMP-083 through WUN-COMP-096 are part of the [
 
 The project must not claim that AppArmor alone is a complete application sandbox, that Secure Boot alone guarantees a secure running system, or that disk encryption protects data while an authorized session is unlocked. Describe each control's threat boundary and limitations. Third-party antivirus or endpoint protection is supplementary and is not a substitute for the controls above.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial security and AI trust baseline | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added boot/device integrity, TPM, firewall, credential and vulnerability-response requirements | Proposed |
