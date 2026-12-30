@@ -66,13 +66,6 @@ Test normal updates, interrupted updates, failed package configuration, previous
 - [Security](../Security/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial admin and recovery specification | Proposed |
-
-
 ## 11. Administration and support requirements
 
 The device-management, settings, diagnostics and support workflows in WUN-COMP-004 through WUN-COMP-007 and WUN-COMP-091 through WUN-COMP-096 are linked to the [capability matrix](../Compatibility/feature-coverage-matrix.md).
@@ -91,8 +84,9 @@ The device-management, settings, diagnostics and support workflows in WUN-COMP-0
 
 The initial desktop is local-first and single-device oriented. Centralized fleet management, directory integration and enterprise provisioning are optional extensions, not consequences of having ordinary Linux user/group administration.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial admin and recovery specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added settings coverage, diagnostics and support-lifecycle requirements | Proposed |
