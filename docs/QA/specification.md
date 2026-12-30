@@ -70,13 +70,6 @@ A release candidate requires all mandatory CI jobs green, boot and install smoke
 - [Formal verification](../Formal-Verification/specification.md)
 - [Roadmap](../Roadmap/phase-plan.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial QA and release specification | Proposed |
-
-
 ## 11. Capability-matrix and installation release gates
 
 The [capability matrix](../Compatibility/feature-coverage-matrix.md) and [installation specification](../Installation/specification.md) are normative QA inputs. QA MUST reconcile test evidence against stable capability IDs, not just test names or subsystem document existence.
@@ -97,8 +90,9 @@ The [capability matrix](../Compatibility/feature-coverage-matrix.md) and [instal
 
 A specification is not implementation evidence. An implementation commit is not verification evidence. A green CI job is evidence only for the tests it actually ran. A QEMU pass is not physical hardware evidence. A proof of an abstract Dafny model is not proof of the running OS unless the implementation mapping is separately established and reviewed.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial QA and release specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added capability-matrix traceability and installation acceptance gates | Proposed |
