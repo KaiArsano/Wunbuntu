@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-UI-001 |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Status | Proposed |
 | Owner | Desktop experience |
 | Approver | Project maintainer |
@@ -26,6 +26,8 @@ The initial desktop is based on KDE Plasma 6 on Wayland, distributed through the
 | Compositor | Component that manages windows and display composition |
 | Wayland | Display protocol used by the desktop session |
 | Portal | User-mediated interface for selected host resources |
+| AI command | A typed, schema-validated request to an explicitly registered Wunbuntu OS capability |
+| Command catalogue | The versioned set of OS capability commands that the AI is permitted to request |
 
 ## 4. Requirements and rules
 
@@ -47,6 +49,18 @@ The visual direction may include a bottom panel, app launcher, pinned applicatio
 
 The shell should expose an unobtrusive AI entry point, status and approval dialog. AI controls must be visually distinguishable from normal system prompts. Approval dialogs show exact requested action, target, scope and potential effect.
 
+### AI command-control surface
+
+Wunbuntu MUST provide a text-first AI command interface through which a user can request operations across the full set of supported operating-system capabilities. Users may express a request in ordinary language or use documented command syntax; the AI translates the request into typed, schema-validated commands from the versioned command catalogue.
+
+The AI's control path into the operating system MUST be command-based and MUST use only registered capability interfaces. The AI MUST NOT control the desktop by simulating mouse or keyboard input, scraping the screen, automating arbitrary GUI interactions, or issuing unrestricted shell commands. The command interface may present previews, approval prompts, progress and results, but those visual elements do not grant the AI a separate GUI-control path.
+
+"Control the entire OS" means that the command catalogue should cover every supported Wunbuntu subsystem for which a reviewed and authorized operation is exposed, including applicable settings, applications, files, users and sessions, devices, networking, storage, services, updates, recovery and diagnostics. It does NOT mean unrestricted access to every internal OS operation, a general-purpose root shell, bypass of OS permissions, or authority to change protected kernel/firmware components or perform unsupported operations. A capability that has no approved command interface is not controllable by the AI.
+
+Commands must be validated and authorized by trusted Wunbuntu services independently of model output. The interface must show the exact operation, target resources, requested scope and material effects before a consequential action. Privileged, destructive, security-sensitive, persistent configuration, installation, and external-data-transfer operations require fresh, explicit approval through the OS authorization flow. Approval applies only to the exact command, arguments, target and bounded scope shown; it cannot be widened or reused by the AI.
+
+The command surface must show command status and results, distinguish proposed, awaiting approval, running, completed, denied, cancelled and failed states, and explain failures without claiming that an operation succeeded when it did not. Where supported, it should provide a cancellation path and identify available recovery or rollback options.
+
 ## 6. Dependencies and interfaces
 
 KDE Plasma, KWin, Wayland, Qt 6, KDE Frameworks, Kirigami, display manager, xdg-desktop-portal, PipeWire, NetworkManager, accessibility services and Wunbuntu service APIs.
@@ -62,6 +76,8 @@ KDE Plasma, KWin, Wayland, Qt 6, KDE Frameworks, Kirigami, display manager, xdg-
 ## 8. Verification and acceptance
 
 Test desktop launch, logout, sleep/resume, multi-monitor use, keyboard-only navigation, window management, touchpad input, display scaling, accessibility, notifications, application launching and AI approval flows. Test at least one low-resource device profile and a clean QEMU session.
+
+AI command-control acceptance additionally requires a command-to-capability trace across every supported subsystem exposed to the agent; positive and negative schema-validation tests; proof that unregistered operations and arbitrary shell commands are denied; proof that AI-originated GUI automation paths are absent; exact-action approval, expiry and replay-resistance tests; command-history and status tests; and failure/cancellation/recovery tests. The AI must not gain additional authority when plugins, models, network access or external content are available.
 
 ## 9. Related documents
 
@@ -87,6 +103,11 @@ The UI must implement the user workflows identified by WUN-COMP-011 through WUN-
 | WUN-UI-014 | Accessibility MUST be tested across installer, login, shell, settings and first-party apps for keyboard-only use, screen reader, scaling, contrast, reduced motion and touch/on-screen keyboard where applicable. | Must | Accessibility audit with supported stack matrix |
 | WUN-UI-015 | Wunbuntu-owned visual assets MUST be original or properly licensed and MUST NOT reproduce Windows branding or protected assets. | Must | Asset provenance and licence audit |
 | WUN-UI-016 | The desktop MUST remain usable when AI, network, widgets or other optional shell integrations fail. | Must | Fault-injection and offline usability tests |
+| WUN-UI-017 | The UI MUST provide a text-first command interface through which users can request AI operations across every supported OS capability that has an approved command interface. | Must | UX tests and command-to-capability trace |
+| WUN-UI-018 | AI-initiated OS control MUST occur only through typed, schema-validated commands in the versioned capability catalogue; the AI MUST NOT use simulated input, GUI automation, screen scraping or unrestricted shell commands. | Must | Interface audit, sandbox tests and negative tests |
+| WUN-UI-019 | The command catalogue MUST cover all supported Wunbuntu subsystems for which reviewed operations are exposed, while denying unsupported, unregistered or policy-prohibited operations. | Must | Subsystem coverage and authorization tests |
+| WUN-UI-020 | Before consequential or privileged operations, the UI MUST show the exact command, arguments, target, scope and material effects and obtain fresh explicit OS-mediated approval. | Must | Approval, expiry, replay and scope-binding tests |
+| WUN-UI-021 | The command UI MUST expose command status, results, denials, failures and available cancellation or recovery paths without misrepresenting execution outcomes. | Must | State-transition, fault-injection and usability tests |
 
 ### Interaction and compatibility rules
 
@@ -95,6 +116,7 @@ The UI must implement the user workflows identified by WUN-COMP-011 through WUN-
 - Each supported display/input/audio configuration is constrained by the hardware matrix; no universal device claim is permitted.
 - AI prompts and approvals must be visually distinct from operating-system authentication and security prompts.
 - Settings must not offer controls whose underlying subsystem or hardware capability is absent; unsupported controls must explain the limitation.
+- The AI command interface is the only path by which the AI may initiate OS control; the human user retains ordinary desktop, keyboard and pointer control independently.
 
 ## 12. Change history
 
@@ -102,3 +124,4 @@ The UI must implement the user workflows identified by WUN-COMP-011 through WUN-
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial desktop UI specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added desktop workflow, accessibility and capability-matrix requirements | Proposed |
+| 0.1.2 | 2026-12-30 | Project maintainer | Specified AI command-only control across supported OS capabilities with strict authorization and UI safeguards | Proposed |
