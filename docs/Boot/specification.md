@@ -66,13 +66,6 @@ Boot tests must prove firmware-to-login flow in QEMU UEFI, cold boot and reboot,
 - [Admin](../Admin/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial boot specification | Proposed |
-
-
 ## 11. Installation and boot capability requirements
 
 Boot behaviour supports WUN-COMP-002 through WUN-COMP-005 and WUN-COMP-050 in the [capability matrix](../Compatibility/feature-coverage-matrix.md) and must be consistent with the [installation specification](../Installation/specification.md).
@@ -86,8 +79,9 @@ Boot behaviour supports WUN-COMP-002 through WUN-COMP-005 and WUN-COMP-050 in th
 
 The boot chain is inherited from the selected Ubuntu/Kubuntu release unless an ADR approves a change. Boot artwork or menu customization must never alter signature verification or remove recovery entries without a reviewed security decision.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial boot specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added installation-linked boot integrity and recovery requirements | Proposed |
