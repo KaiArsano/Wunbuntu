@@ -100,3 +100,31 @@ Security acceptance requires a threat model; privilege and data-flow diagrams; e
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial security and AI trust baseline | Proposed |
+
+
+## 11. Platform security completeness requirements
+
+The security expectations in WUN-COMP-083 through WUN-COMP-096 are part of the [capability matrix](../Compatibility/feature-coverage-matrix.md). Linux-native mechanisms must be selected and tested at their real trust boundaries; a Windows product feature name must not be copied into a claim of equivalent Linux protection.
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-SEC-012 | The release MUST document the supported Secure Boot state, boot-chain verification, signing ownership, key rotation and recovery implications. | Must | Secure Boot test and key-management review |
+| WUN-SEC-013 | TPM-backed unlock or device attestation MAY be used only on tested hardware with documented recovery-key and firmware-change behaviour. | Conditional | TPM hardware matrix and recovery tests |
+| WUN-SEC-014 | A host firewall MUST have a documented default policy, visible status and tested inbound-service rules. | Must | Firewall rule and exposure tests |
+| WUN-SEC-015 | Package and release artefacts MUST have verifiable provenance; unsigned or untrusted sources MUST not be silently treated as trusted. | Must | Signature, repository and release audit |
+| WUN-SEC-016 | Supported driver and kernel-module sources MUST be inventoried, and external modules MUST follow the documented signing/update policy. | Must | Module provenance and update tests |
+| WUN-SEC-017 | Credential storage MUST use supported secret/keyring facilities and MUST apply least privilege to user- and system-scoped secrets. | Must | Secret access-control tests |
+| WUN-SEC-018 | Security updates, vulnerability triage, incident reporting and end-of-support handling MUST have named owners and published policies before release. | Must | Security response exercise and release policy |
+| WUN-SEC-019 | Security diagnostics and audit records MUST be reviewable while minimizing sensitive prompt, document, credential and personal-content collection. | Must | Logging/data-flow audit |
+| WUN-SEC-020 | Biometric and hardware-backed security features MUST remain conditional on supported hardware and a tested fallback authentication route. | Conditional | Device-specific security tests |
+| WUN-SEC-021 | Security controls MUST be tested in negative cases, including disabled profiles, stale credentials, untrusted packages, unauthorized network listeners and revoked plugin permissions. | Must | Adversarial/security test suite |
+
+### Security terminology and scope
+
+The project must not claim that AppArmor alone is a complete application sandbox, that Secure Boot alone guarantees a secure running system, or that disk encryption protects data while an authorized session is unlocked. Describe each control's threat boundary and limitations. Third-party antivirus or endpoint protection is supplementary and is not a substitute for the controls above.
+
+## 12. Change history addendum
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Added boot/device integrity, TPM, firewall, credential and vulnerability-response requirements | Proposed |
