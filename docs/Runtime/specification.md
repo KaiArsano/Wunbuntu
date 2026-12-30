@@ -64,13 +64,6 @@ Verify clean boot to login, user session creation, process isolation, service re
 - [UI](../UI/specification.md)
 - [Apps](../Apps/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial runtime specification | Proposed |
-
-
 ## 11. Identity, login and session requirements
 
 The identity and session workflows in WUN-COMP-083 through WUN-COMP-085 and WUN-COMP-064 of the [capability matrix](../Compatibility/feature-coverage-matrix.md) are part of the base desktop contract.
@@ -88,8 +81,9 @@ The identity and session workflows in WUN-COMP-083 through WUN-COMP-085 and WUN-
 
 The first release is local-account-first. Online identity, directory login and enterprise identity integration remain optional until separately specified, threat-modelled and tested. The project must not imply Microsoft account, Entra ID or Windows domain feature equivalence from ordinary local Linux accounts.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial runtime specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added local identity, authentication and session requirements | Proposed |
