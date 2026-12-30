@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-BUILD-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Build and release engineering |
 | Approver | Project maintainer |
