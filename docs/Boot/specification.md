@@ -71,3 +71,23 @@ Boot tests must prove firmware-to-login flow in QEMU UEFI, cold boot and reboot,
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial boot specification | Proposed |
+
+
+## 11. Installation and boot capability requirements
+
+Boot behaviour supports WUN-COMP-002 through WUN-COMP-005 and WUN-COMP-050 in the [capability matrix](../Compatibility/feature-coverage-matrix.md) and must be consistent with the [installation specification](../Installation/specification.md).
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-BOOT-006 | Boot documentation MUST identify the selected boot chain, firmware mode, supported Secure Boot state and recovery-key implications for each release. | Must | Boot manifest and hardware tests |
+| WUN-BOOT-007 | Installation and upgrade MUST preserve a supported recovery/previous-kernel path where the selected base provides one. | Must | Kernel update and boot-failure tests |
+| WUN-BOOT-008 | Boot failure diagnostics MUST identify the failed stage where possible and MUST avoid exposing secrets or private disk contents. | Must | Fault-injection and log audit |
+| WUN-BOOT-009 | Hibernate, encrypted-root resume and other advanced power/boot modes MUST be advertised only after testing on declared hardware and storage configurations. | Must | Hardware-specific power test report |
+
+The boot chain is inherited from the selected Ubuntu/Kubuntu release unless an ADR approves a change. Boot artwork or menu customization must never alter signature verification or remove recovery entries without a reviewed security decision.
+
+## 12. Change history addendum
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Added installation-linked boot integrity and recovery requirements | Proposed |
