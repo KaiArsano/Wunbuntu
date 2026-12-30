@@ -113,13 +113,6 @@ Build subsystem acceptance requires a clean-checkout build; manifest and checksu
 - [Admin](../Admin/specification.md)
 - [Formal verification](../Formal-Verification/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial build and release specification | Proposed |
-
-
 ## 11. Installation-image and release requirements
 
 The image pipeline supplies WUN-COMP-001 through WUN-COMP-010 and the [installation specification](../Installation/specification.md). The release process must not assume that a successful root-filesystem build implies a safe installer.
@@ -134,8 +127,9 @@ The image pipeline supplies WUN-COMP-001 through WUN-COMP-010 and the [installat
 
 Reproducibility claims must state their achieved level from Section 5.6. Pinned inputs and a successful repeat build do not by themselves demonstrate bit-for-bit reproducibility.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial build and release specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added installer-media and release-evidence gates | Proposed |
