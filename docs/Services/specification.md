@@ -66,13 +66,6 @@ Test service identity and permissions, D-Bus/IPC access control, malformed messa
 - [Formal verification](../Formal-Verification/specification.md)
 - [Admin](../Admin/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial services and IPC specification | Proposed |
-
-
 ## 11. Desktop service and capability requirements
 
 Services contribute to WUN-COMP-020 through WUN-COMP-022, WUN-COMP-026, WUN-COMP-040 through WUN-COMP-047, WUN-COMP-062 through WUN-COMP-065 and WUN-COMP-097 through WUN-COMP-104 in the [capability matrix](../Compatibility/feature-coverage-matrix.md).
@@ -88,8 +81,9 @@ Services contribute to WUN-COMP-020 through WUN-COMP-022, WUN-COMP-026, WUN-COMP
 
 The service catalogue must explicitly identify which components are inherited from Ubuntu/Kubuntu and which are Wunbuntu-owned. A desktop feature that is implemented by a KDE or Ubuntu component should be integrated through its supported interface rather than duplicated by a new daemon.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial services and IPC specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added desktop integration, offline service and lifecycle requirements | Proposed |
