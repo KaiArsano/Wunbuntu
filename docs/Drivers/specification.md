@@ -64,13 +64,6 @@ Each claimed device family needs a repeatable probe and operation test, resume/s
 - [Network](../Network/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial driver specification | Proposed |
-
-
 ## 11. Capability-matrix requirements
 
 The supported device classes are defined by WUN-COMP-038 through WUN-COMP-055 in the [capability matrix](../Compatibility/feature-coverage-matrix.md). Support is hardware- and release-specific; the existence of an upstream driver does not establish that a device is supported by Wunbuntu.
@@ -92,8 +85,9 @@ The supported device classes are defined by WUN-COMP-038 through WUN-COMP-055 in
 
 Each physical test record should capture the device vendor/model or a privacy-safe hardware identifier, hardware revision where known, firmware version, kernel/package versions, connection type, tested operations, observed limitations, logs with secrets removed, test date and reviewer. Do not publish personal serial numbers or other device-identifying data.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial driver specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added explicit peripheral, power and hardware-compatibility requirements | Proposed |
