@@ -71,3 +71,25 @@ Test service identity and permissions, D-Bus/IPC access control, malformed messa
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial services and IPC specification | Proposed |
+
+
+## 11. Desktop service and capability requirements
+
+Services contribute to WUN-COMP-020 through WUN-COMP-022, WUN-COMP-026, WUN-COMP-040 through WUN-COMP-047, WUN-COMP-062 through WUN-COMP-065 and WUN-COMP-097 through WUN-COMP-104 in the [capability matrix](../Compatibility/feature-coverage-matrix.md).
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-SVC-007 | Wunbuntu-owned integrations for notifications, settings, application launch, file chooser, screenshots and printing MUST use documented desktop/portal APIs where supported. | Must | Portal/IPC integration tests |
+| WUN-SVC-008 | Optional AI, cloud, telemetry, update-notifier and network-dependent services MUST NOT be hard dependencies for local login or core desktop use. | Must | Dependency graph and offline boot tests |
+| WUN-SVC-009 | Service discovery and health reporting MUST distinguish required base services from optional integrations and identify actionable failures. | Should | Service fault-injection tests |
+| WUN-SVC-010 | A service exposing remote access, file sharing, device access or scheduled execution MUST document its default enablement, identity, listening interfaces, authorization and revocation path. | Must | Exposure and authorization audit |
+| WUN-SVC-011 | Wunbuntu-owned services MUST declare supported API versioning, error semantics, timeouts and restart/recovery behaviour. | Must | Contract test suite |
+| WUN-SVC-012 | Session-facing services MUST respect user/session boundaries and MUST NOT leak one user's private state or AI memory to another session. | Must | Multi-user isolation tests |
+
+The service catalogue must explicitly identify which components are inherited from Ubuntu/Kubuntu and which are Wunbuntu-owned. A desktop feature that is implemented by a KDE or Ubuntu component should be integrated through its supported interface rather than duplicated by a new daemon.
+
+## 12. Change history addendum
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Added desktop integration, offline service and lifecycle requirements | Proposed |
