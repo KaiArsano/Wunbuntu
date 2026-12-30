@@ -68,13 +68,6 @@ Test install, update, uninstall, rollback behaviour where supported, app permiss
 - [Admin](../Admin/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial applications specification | Proposed |
-
-
 ## 11. Application and developer capability requirements
 
 WUN-COMP-066 through WUN-COMP-082 in the [capability matrix](../Compatibility/feature-coverage-matrix.md) define the supported application and developer workflows.
@@ -104,8 +97,9 @@ Wunbuntu retains the supported package mechanisms of its selected Kubuntu/Ubuntu
 
 The supported application target is Linux-native applications built for the selected Ubuntu/KDE/Flatpak environments. Applications requiring Windows kernel drivers or undocumented Windows internals are outside the compatibility promise. A compatibility layer can be evaluated and tested independently, with per-application results and a visible limitations policy.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial applications specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Clarified APT, Flatpak, Snap, third-party and Windows compatibility policy | Proposed |
