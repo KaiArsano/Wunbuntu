@@ -102,13 +102,6 @@ Architecture acceptance requires: reviewed component diagram; privilege and trus
 - [Formal verification](../Formal-Verification/specification.md)
 - [Roadmap](../Roadmap/phase-plan.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial architecture baseline | Proposed |
-
-
 ## 11. Platform capability and compatibility requirements
 
 The [capability and compatibility matrix](../Compatibility/feature-coverage-matrix.md) is the normative inventory of user-visible product scope. Every matrix capability must map to an owner and a maintained upstream or Wunbuntu subsystem. The matrix distinguishes Wunbuntu-owned work from inherited upstream functionality, conditional support and explicit non-goals.
@@ -125,8 +118,9 @@ The [capability and compatibility matrix](../Compatibility/feature-coverage-matr
 
 The platform's goal is a comprehensive alternative at the user-workflow level. It does not promise Windows source, Win32/COM/WinRT native API equivalence, Windows kernel-driver compatibility, or identical internal implementation. The initial supported hardware and software matrix must be published and maintained by release.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial architecture baseline | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added product capability traceability and compatibility boundary | Proposed |
