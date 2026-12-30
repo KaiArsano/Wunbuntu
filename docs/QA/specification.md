@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-QA-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Quality and verification |
 | Approver | Project maintainer |
@@ -70,8 +70,29 @@ A release candidate requires all mandatory CI jobs green, boot and install smoke
 - [Formal verification](../Formal-Verification/specification.md)
 - [Roadmap](../Roadmap/phase-plan.md)
 
-## 10. Change history
+## 11. Capability-matrix and installation release gates
+
+The [capability matrix](../Compatibility/feature-coverage-matrix.md) and [installation specification](../Installation/specification.md) are normative QA inputs. QA MUST reconcile test evidence against stable capability IDs, not just test names or subsystem document existence.
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-QA-008 | Every MUST capability ID MUST map to a test, inspection, integration test, physical-device test or explicit upstream package verification record. | Must | Capability traceability report |
+| WUN-QA-009 | Every UPSTREAM-owned capability MUST record the upstream package/project, tested version, configuration and relevant compatibility limitation. | Must | Release dependency evidence |
+| WUN-QA-010 | Every CONDITIONAL capability MUST state its tested device/provider/configuration conditions and MUST NOT be generalized beyond that evidence. | Must | Published conditional support matrix |
+| WUN-QA-011 | Every deferred SHOULD capability MUST have an approved rationale and appear in release limitations where users may expect it. | Must | Release limitation review |
+| WUN-QA-012 | Installation testing MUST include destructive-operation confirmation, non-target disk preservation, interrupted install, encryption recovery, offline first run and accessibility checks for advertised modes. | Must | Installer test report |
+| WUN-QA-013 | Hardware claims MUST be supported by physical-device evidence; QEMU/emulation results MUST be reported separately. | Must | Hardware test record |
+| WUN-QA-014 | Package-source tests MUST verify APT/Flatpak/Snap ownership and confirm that updates do not silently change source or privilege scope. | Must | Clean install/upgrade tests |
+| WUN-QA-015 | A release readiness report MUST list capability state, evidence links, known limitations, open defects and exceptions for each MUST/SHOULD item. | Must | Maintainer release sign-off |
+| WUN-QA-016 | The release MUST NOT claim Windows API, driver, enterprise or application compatibility beyond the tested optional compatibility matrix. | Must | Compatibility claim review |
+
+### Evidence state rules
+
+A specification is not implementation evidence. An implementation commit is not verification evidence. A green CI job is evidence only for the tests it actually ran. A QEMU pass is not physical hardware evidence. A proof of an abstract Dafny model is not proof of the running OS unless the implementation mapping is separately established and reviewed.
+
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial QA and release specification | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Added capability-matrix traceability and installation acceptance gates | Proposed |

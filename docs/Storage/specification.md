@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-STORAGE-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Storage/platform engineering |
 | Approver | Project maintainer |
@@ -67,8 +67,28 @@ Test partition discovery, clean install, full-disk encryption, mount permissions
 - [Apps](../Apps/specification.md)
 - [Admin](../Admin/specification.md)
 
-## 10. Change history
+## 11. Storage capability requirements
+
+The storage and persistence workflows in WUN-COMP-006, WUN-COMP-018, WUN-COMP-044, WUN-COMP-051, WUN-COMP-061 and WUN-COMP-087 are governed by the [capability matrix](../Compatibility/feature-coverage-matrix.md).
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-STOR-006 | The release MUST publish tested filesystem support for installation, boot, removable media and supported data-exchange workflows. | Must | Filesystem/device compatibility matrix |
+| WUN-STOR-007 | Removable-media mount, unmount, eject and permission behaviour MUST be safe, discoverable and tested for supported filesystems. | Must | USB/removable-media tests |
+| WUN-STOR-008 | Network shares MUST use documented protocols and credential handling; mounting a share MUST not expose stored credentials in process arguments or logs. | Should | SMB/NFS credential and share tests |
+| WUN-STOR-009 | Backup and restore MUST cover user documents and explicitly selected application data, with a documented exclusion and retention policy. | Must | Backup/restore test matrix |
+| WUN-STOR-010 | The product MUST explain the limits of snapshots, backups, full-disk encryption and recovery keys; none may be presented as interchangeable. | Must | User documentation review and recovery tests |
+| WUN-STOR-011 | Storage-full, read-only filesystem, I/O error and interrupted-write conditions MUST produce diagnosable failure states. | Must | Fault-injection tests |
+| WUN-STOR-012 | Wunbuntu-owned metadata services MUST define transaction, atomic-write, durability and migration behaviour before storing irreplaceable user data. | Must | Persistence contract tests |
+| WUN-STOR-013 | Data deletion MUST include Wunbuntu-controlled indexes, caches and derived metadata, and backup restoration policy MUST prevent silent reintroduction where feasible. | Must | Deletion/restore lifecycle tests |
+| WUN-STOR-014 | Encryption recovery material MUST be handled separately from the encrypted target and must never be logged or uploaded by default. | Must | Key-handling and log audit |
+| WUN-STOR-015 | The product MUST define the supported encrypted removable-volume formats and their limitations; creating a new encrypted removable volume is an explicit operation and is not advertised unless its workflow is tested. | Must | Encrypted removable-media compatibility tests |
+
+Network shares and removable filesystems are not automatically trusted. Apply ownership, mount options, sandbox and user-consent controls appropriate to the protocol and selected desktop integration.
+
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial storage specification | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Added removable storage, shares, backup, recovery and durability requirements | Proposed |

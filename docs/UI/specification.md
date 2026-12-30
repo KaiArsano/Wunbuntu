@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-UI-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Desktop experience |
 | Approver | Project maintainer |
@@ -72,8 +72,33 @@ Test desktop launch, logout, sleep/resume, multi-monitor use, keyboard-only navi
 - [Apps](../Apps/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
+## 11. Feature-completeness requirements
+
+The UI must implement the user workflows identified by WUN-COMP-011 through WUN-COMP-037 in the [capability matrix](../Compatibility/feature-coverage-matrix.md). These requirements describe outcomes and must be realized through supported Plasma/KWin/Wayland capabilities wherever possible.
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-UI-008 | The default shell MUST provide a discoverable launcher, persistent panel, pinned apps, status area and quick controls. | Must | First-login UX and interaction tests |
+| WUN-UI-009 | Window management MUST cover snapping/tiling, keyboard task switching, previews, workspace creation/switching and multi-monitor placement. | Must | Scripted interaction suite on supported displays |
+| WUN-UI-010 | Common file workflows MUST be reachable through the file manager, including removable media, common file operations, file properties and supported archive operations. | Must | File workflow usability tests |
+| WUN-UI-011 | Desktop search MUST distinguish application, file and settings results and expose indexing/privacy controls. | Must | Search scope, permission and index tests |
+| WUN-UI-012 | Notifications, quiet mode, history and clipboard history MUST expose controls for clearing, disabling and limiting sensitive content where supported. | Must/Should | Notification and clipboard privacy tests |
+| WUN-UI-013 | Settings MUST provide a coherent entry point for display, audio, input, network, Bluetooth, power, accounts, applications, updates, privacy and accessibility. | Must | Settings-to-capability trace audit |
+| WUN-UI-014 | Accessibility MUST be tested across installer, login, shell, settings and first-party apps for keyboard-only use, screen reader, scaling, contrast, reduced motion and touch/on-screen keyboard where applicable. | Must | Accessibility audit with supported stack matrix |
+| WUN-UI-015 | Wunbuntu-owned visual assets MUST be original or properly licensed and MUST NOT reproduce Windows branding or protected assets. | Must | Asset provenance and licence audit |
+| WUN-UI-016 | The desktop MUST remain usable when AI, network, widgets or other optional shell integrations fail. | Must | Fault-injection and offline usability tests |
+
+### Interaction and compatibility rules
+
+- Plasma/KWin remains the default implementation platform; prefer configuration, supported extensions and small maintainable integrations over a desktop-shell fork.
+- Feature parity is judged by successful user workflows, not identical appearance or internal Windows mechanisms.
+- Each supported display/input/audio configuration is constrained by the hardware matrix; no universal device claim is permitted.
+- AI prompts and approvals must be visually distinct from operating-system authentication and security prompts.
+- Settings must not offer controls whose underlying subsystem or hardware capability is absent; unsupported controls must explain the limitation.
+
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial desktop UI specification | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Added desktop workflow, accessibility and capability-matrix requirements | Proposed |

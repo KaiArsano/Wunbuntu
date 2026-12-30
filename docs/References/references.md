@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-REF-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed reference index |
 | Updated | 2026-12-30 |
 
@@ -71,3 +71,55 @@ https://github.com/uzairjaved-prog/Spec/blob/main/templates/specification-templa
 - Record the exact release/version used to make implementation decisions.
 - Revalidate package versions, support windows and security guidance before each release.
 - A documentation URL is not proof that Wunbuntu has implemented or verified a feature.
+
+
+## Platform capability and implementation references
+
+### Windows 11 comparison material
+
+These sources help identify user-facing workflows and broad platform domains. They are comparison references, not specifications to copy or a promise to reproduce Windows internals.
+
+- Windows 11 overview for administrators: https://learn.microsoft.com/en-us/windows/whats-new/windows-11-overview
+- Windows operating-system security: https://learn.microsoft.com/en-us/windows/security/operating-system-security/
+- Windows security architecture and device management: https://learn.microsoft.com/en-us/windows/security/book/operating-system-device-management
+- Windows design and application guidance: https://learn.microsoft.com/en-us/windows/apps/design/
+
+### KDE and Linux desktop integration
+
+These are primary implementation references for the selected KDE Plasma / Wayland desktop, subject to release-version compatibility.
+
+- KDE developer documentation: https://develop.kde.org/docs/
+- Plasma themes, effects and plugins: https://develop.kde.org/docs/plasma/
+- KWin scripting and window management: https://develop.kde.org/docs/plasma/kwin/
+- KDE application design guidance: https://develop.kde.org/hig/kde_app_design/
+- PipeWire multimedia framework: https://docs.pipewire.org/
+- NetworkManager API and administrator documentation: https://networkmanager.dev/docs/api/latest/
+- systemd documentation and manual pages: https://www.freedesktop.org/software/systemd/man/latest/
+- Flatpak sandbox permissions and portals: https://docs.flatpak.org/en/latest/sandbox-permissions.html
+- xdg-desktop-portal interfaces: https://flatpak.github.io/xdg-desktop-portal/
+- CUPS printing documentation: https://openprinting.github.io/cups/
+- SANE scanner project: https://www.sane-project.org/
+
+### Installation, storage and device trust
+
+- Ubuntu 26.04 Desktop installation tutorial: https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/
+- Ubuntu 26.04 hardware-backed disk encryption explanation: https://ubuntu.com/desktop/docs/en/26.04/explanation/hardware-backed-disk-encryption/
+- Linux kernel documentation: https://www.kernel.org/doc/
+- Linux kernel documentation index: https://docs.kernel.org/
+- Ubuntu security documentation: https://documentation.ubuntu.com/security/
+- Ubuntu AppArmor documentation: https://ubuntu.com/os/docs/latest/how-to/security/apparmor/
+
+## Reference applicability and maintenance
+
+- Windows documentation is used to identify comparison domains and user workflows. It does not authorize copying Windows code, proprietary assets, branding, undocumented interfaces or protected text.
+- KDE/Plasma, Ubuntu, Linux, Flatpak, systemd, NetworkManager and other upstream documentation is used to select and integrate supported components. Wunbuntu must record the exact version actually used in each release manifest.
+- Some references describe optional or conditional technologies. Their presence here does not mean the feature is part of the first release.
+- The selected Kubuntu/Ubuntu LTS release and exact package snapshot govern compatibility. Revalidate links, versions, security guidance, licence terms and support dates at each release.
+- A reference link is not implementation evidence. Every shipped capability requires traceable tests, inspection or other acceptance evidence as defined in the capability matrix and QA specification.
+
+
+## Change history
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Expanded official Windows comparison, KDE, installation, security and platform references | Proposed |

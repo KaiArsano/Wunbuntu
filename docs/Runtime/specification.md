@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-RUNTIME-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Platform engineering |
 | Approver | Project maintainer |
@@ -64,8 +64,26 @@ Verify clean boot to login, user session creation, process isolation, service re
 - [UI](../UI/specification.md)
 - [Apps](../Apps/specification.md)
 
-## 10. Change history
+## 11. Identity, login and session requirements
+
+The identity and session workflows in WUN-COMP-083 through WUN-COMP-085 and WUN-COMP-064 of the [capability matrix](../Compatibility/feature-coverage-matrix.md) are part of the base desktop contract.
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-RUNTIME-006 | The initial product MUST support local user accounts, groups, file ownership and least-privilege permissions through the supported Ubuntu account model. | Must | Account lifecycle and permission tests |
+| WUN-RUNTIME-007 | Login, password change, session lock, unlock, logout and user switching MUST use supported PAM/display-manager/session mechanisms. | Must | Authentication/session tests |
+| WUN-RUNTIME-008 | Basic local login and session creation MUST work without an online identity provider, AI service or network connection. | Must | Offline login test |
+| WUN-RUNTIME-009 | User sessions MUST be isolated according to the platform's account, process and filesystem permission model. | Must | Multi-user isolation tests |
+| WUN-RUNTIME-010 | Language, locale, keyboard layout and input-method settings MUST persist per the documented system/user configuration model. | Must | Locale persistence tests |
+| WUN-RUNTIME-011 | Biometric login MAY be exposed only through a maintained, supported authentication path with an explicit fallback credential. | Conditional | Device-specific authentication tests |
+| WUN-RUNTIME-012 | Failure of optional session components MUST NOT prevent access to a recovery shell or supported desktop session. | Must | Session fault-injection tests |
+| WUN-RUNTIME-013 | Session startup MUST NOT launch Wunbuntu AI tools with ambient root privileges or inherited administrator credentials. | Must | Process identity/credential audit |
+
+The first release is local-account-first. Online identity, directory login and enterprise identity integration remain optional until separately specified, threat-modelled and tested. The project must not imply Microsoft account, Entra ID or Windows domain feature equivalence from ordinary local Linux accounts.
+
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial runtime specification | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Added local identity, authentication and session requirements | Proposed |

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-NET-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Platform networking |
 | Approver | Project maintainer |
@@ -65,8 +65,27 @@ Test Ethernet, supported Wi-Fi adapters, reconnect, sleep/resume, DNS resolution
 - [UI](../UI/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
+## 11. Connectivity and sharing requirements
+
+The network workflows in WUN-COMP-056 through WUN-COMP-065 of the [capability matrix](../Compatibility/feature-coverage-matrix.md) are the product coverage target. The implementation uses the selected Ubuntu NetworkManager/resolver/firewall stack; it must not create a parallel network configuration authority.
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-NET-006 | The desktop MUST expose supported Ethernet/Wi-Fi profiles, DHCP/static addressing, DNS state and connection diagnostics through consistent settings. | Must | Connection configuration tests |
+| WUN-NET-007 | Supported VPN and proxy configuration MUST disclose connection state and credential storage behaviour and MUST not log secrets. | Must | VPN/proxy and secret tests |
+| WUN-NET-008 | Captive portal detection and sign-in MUST not bypass TLS validation or weaken firewall policy silently. | Should | Captive-portal negative tests |
+| WUN-NET-009 | Hotspot and connection sharing MUST be enabled only where the adapter, driver, regulatory domain and upstream stack support them. | Should | Hardware/regulatory test matrix |
+| WUN-NET-010 | SMB/NFS sharing and discovery MUST use documented protocols, explicit credentials, least privilege and an appropriate firewall policy. | Should | Cross-platform file-share tests |
+| WUN-NET-011 | Remote desktop and SSH services MUST be opt-in, authenticated, discoverable and governed by explicit firewall controls. | Should | Remote-access security tests |
+| WUN-NET-012 | Offline login, local files, settings and essential desktop functions MUST remain available when all network links are unavailable. | Must | Full offline test |
+| WUN-NET-013 | Network diagnostics MUST distinguish link, address, route, DNS, proxy and remote-service failures without disclosing stored credentials. | Must | Diagnostic fault-injection suite |
+| WUN-NET-014 | IPv4 and IPv6 behaviour MUST be tested for the supported base and documented where networks or devices have limitations. | Must | Dual-stack test matrix |
+
+Network services exposed to other devices must be disabled by default unless needed by an explicit product workflow. The user-facing settings must identify whether an action opens a local listener, shares files, or enables remote access.
+
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial network specification | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Added end-user connectivity, sharing and remote-access requirements | Proposed |

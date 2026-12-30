@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-ARCH-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Project maintainer / architecture authority |
 | Approver | Project maintainer |
@@ -102,8 +102,25 @@ Architecture acceptance requires: reviewed component diagram; privilege and trus
 - [Formal verification](../Formal-Verification/specification.md)
 - [Roadmap](../Roadmap/phase-plan.md)
 
-## 10. Change history
+## 11. Platform capability and compatibility requirements
+
+The [capability and compatibility matrix](../Compatibility/feature-coverage-matrix.md) is the normative inventory of user-visible product scope. Every matrix capability must map to an owner and a maintained upstream or Wunbuntu subsystem. The matrix distinguishes Wunbuntu-owned work from inherited upstream functionality, conditional support and explicit non-goals.
+
+### Additional architecture requirements
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-ARCH-008 | The product MUST maintain a capability-to-subsystem-to-test trace for every MUST item in the capability matrix. | Must | Generated or reviewed traceability report |
+| WUN-ARCH-009 | Every inherited capability MUST identify its upstream project/package boundary, version policy, configuration owner and compatibility test. | Must | Dependency inventory and release audit |
+| WUN-ARCH-010 | Installation, local identity/session management, accessibility and device lifecycle MUST have explicit subsystem ownership and interfaces. | Must | Architecture/interface review |
+| WUN-ARCH-011 | Windows application/API/driver compatibility MUST remain a separately scoped optional project and MUST NOT be implied by a Windows-inspired desktop workflow. | Must | Compatibility review |
+| WUN-ARCH-012 | Cross-subsystem feature changes MUST update the capability matrix and all affected specifications in the same change or coordinated reviewed changes. | Must | PR traceability check |
+
+The platform's goal is a comprehensive alternative at the user-workflow level. It does not promise Windows source, Win32/COM/WinRT native API equivalence, Windows kernel-driver compatibility, or identical internal implementation. The initial supported hardware and software matrix must be published and maintained by release.
+
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial architecture baseline | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Added product capability traceability and compatibility boundary | Proposed |

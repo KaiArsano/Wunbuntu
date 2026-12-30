@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-APPS-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Applications and developer platform |
 | Approver | Project maintainer |
@@ -68,8 +68,38 @@ Test install, update, uninstall, rollback behaviour where supported, app permiss
 - [Admin](../Admin/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
+## 11. Application and developer capability requirements
+
+WUN-COMP-066 through WUN-COMP-082 in the [capability matrix](../Compatibility/feature-coverage-matrix.md) define the supported application and developer workflows.
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-APP-007 | The product MUST distinguish Ubuntu system packages, Flatpak applications, Snap packages and third-party repositories in both documentation and user-facing source information. | Must | Source/provenance UI tests |
+| WUN-APP-008 | APT MUST remain authoritative for supported base-system packages; Flatpak MUST be the preferred desktop-app format where a maintained, suitable package exists. | Must | Package ownership and upgrade tests |
+| WUN-APP-009 | Snap MUST NOT be removed or disabled where the selected Ubuntu/Kubuntu base or required supported applications depend on it without a tested replacement and ADR. | Must | Clean-install/update tests and ADR review |
+| WUN-APP-010 | Third-party sources MUST be opt-in, signed or otherwise validated through supported package mechanisms, attributable to a publisher and removable through a documented process. | Must | Repository trust tests |
+| WUN-APP-011 | Application catalogue entries MUST show publisher, source, version/channel and requested permissions when the source exposes that information. | Must | Catalogue metadata tests |
+| WUN-APP-012 | Flatpak permissions MUST follow least privilege; broad filesystem, device, IPC and network access MUST be justified and surfaced. | Must | Permission/SBOM review and sandbox tests |
+| WUN-APP-013 | File associations, URI handlers, notifications, screenshot, file chooser and printing workflows MUST use supported desktop/portal integration where available. | Must | Portal and integration tests |
+| WUN-APP-014 | The release MUST provide a maintained browser path and document supported document/PDF workflows without promising perfect Microsoft Office format fidelity. | Must/Should | App and document compatibility tests |
+| WUN-APP-015 | The Linux terminal, supported shells and package-managed developer toolchains MUST remain available without requiring elevated privileges for ordinary user tasks. | Must | Developer environment tests |
+| WUN-APP-016 | Container and VM tooling MUST be opt-in, have documented privilege requirements and pass isolation tests before being promoted as supported. | Should | Container/VM security tests |
+| WUN-APP-017 | Windows application compatibility MUST be treated as an optional, separately tested compatibility layer; it MUST NOT be presented as native Win32, COM or WinRT support. | Must | Curated application compatibility matrix |
+| WUN-APP-018 | Native Windows kernel drivers, Windows-only system components and arbitrary anti-cheat/DRM mechanisms MUST NOT be promised to work. | Must | Release limitation review |
+| WUN-APP-019 | Application updates MUST preserve publisher/source provenance and MUST not silently switch package formats or repositories. | Must | Upgrade provenance tests |
+| WUN-APP-020 | First-party apps MUST support the declared accessibility, localization, offline and session-failure expectations. | Must | First-party app acceptance suite |
+
+### Package-source decision rule
+
+Wunbuntu retains the supported package mechanisms of its selected Kubuntu/Ubuntu base. The product may prefer Flatpak for end-user desktop applications, but it must not treat that preference as permission to remove or break Snap or APT dependencies supplied by the base release. The final source policy must be validated against the actual package manifest and installer image.
+
+### Compatibility boundary
+
+The supported application target is Linux-native applications built for the selected Ubuntu/KDE/Flatpak environments. Applications requiring Windows kernel drivers or undocumented Windows internals are outside the compatibility promise. A compatibility layer can be evaluated and tested independently, with per-application results and a visible limitations policy.
+
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial applications specification | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Clarified APT, Flatpak, Snap, third-party and Windows compatibility policy | Proposed |
