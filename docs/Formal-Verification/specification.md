@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-FORMAL-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Formal methods and subsystem owners |
 | Approver | Project maintainer |
