@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-REF-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed reference index |
 | Updated | 2026-12-30 |
 
@@ -116,3 +116,10 @@ These are primary implementation references for the selected KDE Plasma / Waylan
 - Some references describe optional or conditional technologies. Their presence here does not mean the feature is part of the first release.
 - The selected Kubuntu/Ubuntu LTS release and exact package snapshot govern compatibility. Revalidate links, versions, security guidance, licence terms and support dates at each release.
 - A reference link is not implementation evidence. Every shipped capability requires traceable tests, inspection or other acceptance evidence as defined in the capability matrix and QA specification.
+
+
+## Change history
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Expanded official Windows comparison, KDE, installation, security and platform references | Proposed |
