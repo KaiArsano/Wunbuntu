@@ -88,7 +88,8 @@ The storage and persistence workflows in WUN-COMP-006, WUN-COMP-018, WUN-COMP-04
 | WUN-STOR-011 | Storage-full, read-only filesystem, I/O error and interrupted-write conditions MUST produce diagnosable failure states. | Must | Fault-injection tests |
 | WUN-STOR-012 | Wunbuntu-owned metadata services MUST define transaction, atomic-write, durability and migration behaviour before storing irreplaceable user data. | Must | Persistence contract tests |
 | WUN-STOR-013 | Data deletion MUST include Wunbuntu-controlled indexes, caches and derived metadata, and backup restoration policy MUST prevent silent reintroduction where feasible. | Must | Deletion/restore lifecycle tests |
-| WUN-STOR-014 | Encryption recovery material MUST be handled separately from the encrypted target and must never be logged or uploaded by default. | Must | Key-handling and log audit |\n| WUN-STOR-015 | The product MUST define the supported encrypted removable-volume formats and their limitations; creating a new encrypted removable volume is an explicit operation and is not advertised unless its workflow is tested. | Must | Encrypted removable-media compatibility tests |
+| WUN-STOR-014 | Encryption recovery material MUST be handled separately from the encrypted target and must never be logged or uploaded by default. | Must | Key-handling and log audit |
+| WUN-STOR-015 | The product MUST define the supported encrypted removable-volume formats and their limitations; creating a new encrypted removable volume is an explicit operation and is not advertised unless its workflow is tested. | Must | Encrypted removable-media compatibility tests |
 
 Network shares and removable filesystems are not automatically trusted. Apply ownership, mount options, sandbox and user-consent controls appropriate to the protocol and selected desktop integration.
 
