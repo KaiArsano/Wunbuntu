@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-DOC-000 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed baseline |
 | Owner | Project maintainer |
 | Created | 2026-12-30 |
@@ -122,3 +122,10 @@ The current target is a comprehensive Linux desktop alternative, not a binary-co
 - [Formal verification](Formal-Verification/specification.md)
 - [Roadmap](Roadmap/phase-plan.md)
 - [References](References/references.md)
+
+
+## 10. Change history
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Added compatibility matrix and installation specification to the catalogue | Proposed |
