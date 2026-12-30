@@ -48,7 +48,9 @@ Wunbuntu does not aim to:
 | Security | Security/specification.md | Threat model, access control, sandboxing, updates and AI trust |
 | UI | UI/specification.md | Plasma/Wayland desktop, shell, UX, accessibility and settings |
 | Apps | Apps/specification.md | Application APIs, packaging, Flathub and Wunbuntu apps |
-| Admin | Admin/specification.md | Configuration, updates, recovery and device administration |\n| Installation | Installation/specification.md | Media verification, disk setup, install, first run and migration boundaries |\n| Compatibility | Compatibility/feature-coverage-matrix.md | User-facing capability inventory, ownership, scope and release acceptance |
+| Admin | Admin/specification.md | Configuration, updates, recovery and device administration |
+| Installation | Installation/specification.md | Media verification, disk setup, install, first run and migration boundaries |
+| Compatibility | Compatibility/feature-coverage-matrix.md | User-facing capability inventory, ownership, scope and release acceptance |
 | QA | QA/specification.md | Tests, formal verification, compatibility and release gates |
 | Formal verification | Formal-Verification/specification.md | Dafny scope, proof artefacts and implementation traceability |
 
@@ -104,7 +106,13 @@ Do not label a subsystem implemented merely because its specification is approve
 | WUN-OPEN-005 | Hardware support matrix beyond first x86-64 target | Drivers and QA | Open |
 | WUN-OPEN-006 | Which Dafny models should later be linked to executable Rust implementations | Verification assurance | Open |
 
-## 8. Compatibility and installation baselines\n\nThe [platform capability and compatibility matrix](Compatibility/feature-coverage-matrix.md) is the normative product-scope inventory. Its stable WUN-COMP identifiers trace user-visible capabilities to subsystem specifications, upstream dependencies and release evidence. The [Installation specification](Installation/specification.md) defines the full installation and first-run lifecycle. A capability listed in either document is a target, not proof of implementation.\n\nThe current target is a comprehensive Linux desktop alternative, not a binary-compatible reimplementation of Windows. Windows-specific proprietary APIs, kernel drivers, protected assets and undocumented internals are not implied by desktop-workflow similarity.\n\n## 9. Related documents
+## 8. Compatibility and installation baselines
+
+The [platform capability and compatibility matrix](Compatibility/feature-coverage-matrix.md) is the normative product-scope inventory. Its stable WUN-COMP identifiers trace user-visible capabilities to subsystem specifications, upstream dependencies and release evidence. The [Installation specification](Installation/specification.md) defines the full installation and first-run lifecycle. A capability listed in either document is a target, not proof of implementation.
+
+The current target is a comprehensive Linux desktop alternative, not a binary-compatible reimplementation of Windows. Windows-specific proprietary APIs, kernel drivers, protected assets and undocumented internals are not implied by desktop-workflow similarity.
+
+## 9. Related documents
 
 - [Shared specification template](templates/software-specification-template.md)
 - [Architecture](Architecture/specification.md)
