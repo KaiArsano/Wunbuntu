@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-QA-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | Quality and verification |
 | Approver | Project maintainer |
