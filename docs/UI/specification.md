@@ -72,13 +72,6 @@ Test desktop launch, logout, sleep/resume, multi-monitor use, keyboard-only navi
 - [Apps](../Apps/specification.md)
 - [QA](../QA/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial desktop UI specification | Proposed |
-
-
 ## 11. Feature-completeness requirements
 
 The UI must implement the user workflows identified by WUN-COMP-011 through WUN-COMP-037 in the [capability matrix](../Compatibility/feature-coverage-matrix.md). These requirements describe outcomes and must be realized through supported Plasma/KWin/Wayland capabilities wherever possible.
@@ -103,8 +96,9 @@ The UI must implement the user workflows identified by WUN-COMP-011 through WUN-
 - AI prompts and approvals must be visually distinct from operating-system authentication and security prompts.
 - Settings must not offer controls whose underlying subsystem or hardware capability is absent; unsupported controls must explain the limitation.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial desktop UI specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added desktop workflow, accessibility and capability-matrix requirements | Proposed |
