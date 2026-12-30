@@ -60,4 +60,5 @@ The current specification baseline includes the architecture, subsystem specific
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |\n| 0.1.1 | 2026-12-30 | Project maintainer | Added product coverage and installation acceptance gates | Proposed |
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |
+| 0.1.1 | 2026-12-30 | Project maintainer | Added product coverage and installation acceptance gates | Proposed |
