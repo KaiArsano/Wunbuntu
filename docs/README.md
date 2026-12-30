@@ -1,0 +1,116 @@
+# Wunbuntu Specification Catalogue
+
+| Field | Value |
+|---|---|
+| Document ID | WUN-DOC-000 |
+| Version | 0.1.0 |
+| Status | Proposed baseline |
+| Owner | Project maintainer |
+| Created | 2026-12-30 |
+| Scope | Wunbuntu product and engineering specifications |
+
+## 1. Purpose
+
+This catalogue defines the authoritative documentation layout for Wunbuntu. The specifications use the thirteen-area Software Specification structure from the project's Spec framework, tailored to operating-system and distribution engineering. Each subsystem specification follows the shared project template in templates/software-specification-template.md.
+
+Specifications are currently proposals. They become approved baselines only after maintainer review and explicit status change.
+
+## 2. Product scope
+
+Wunbuntu is an Ubuntu-based desktop distribution with:
+- an original, Windows-inspired desktop workflow;
+- upstream Linux kernel and driver ecosystem;
+- integrated system services and desktop applications;
+- Flatpak / Flathub application distribution;
+- an AI agent with persistent user-controlled memory, sandboxed tools, approval gates, and extensible plugins;
+- Dafny models and proofs for suitable software contracts and state machines.
+
+Wunbuntu does not aim to:
+- reproduce Microsoft's proprietary source code, assets, branding, or undocumented internals;
+- replace the Linux kernel with a new kernel;
+- write a full hardware driver, GPU, audio, or networking ecosystem from scratch;
+- treat third-party antivirus as a substitute for platform security;
+- grant the AI agent unrestricted root or administrator access.
+
+## 3. Subsystem specification map
+
+| Subsystem | Specification | Primary responsibility |
+|---|---|---|
+| Architecture | Architecture/specification.md | Product boundaries, component model, trust and IPC contracts |
+| Build | Build/specification.md | Toolchains, reproducibility, image production, CI and emulator tests |
+| Boot | Boot/specification.md | Firmware handoff, bootloader, kernel and initramfs startup |
+| Kernel | Kernel/specification.md | Upstream kernel configuration, ABI and platform assumptions |
+| Drivers | Drivers/specification.md | Device enablement, firmware, driver lifecycle and compatibility |
+| Runtime | Runtime/specification.md | User-space base, libc, process startup and runtime services |
+| Services | Services/specification.md | systemd services, IPC, identity and system coordination |
+| Storage | Storage/specification.md | Block devices, filesystems, encryption and persistence |
+| Network | Network/specification.md | NetworkManager integration, protocol stack and APIs |
+| Security | Security/specification.md | Threat model, access control, sandboxing, updates and AI trust |
+| UI | UI/specification.md | Plasma/Wayland desktop, shell, UX, accessibility and settings |
+| Apps | Apps/specification.md | Application APIs, packaging, Flathub and Wunbuntu apps |
+| Admin | Admin/specification.md | Configuration, updates, recovery and device administration |
+| QA | QA/specification.md | Tests, formal verification, compatibility and release gates |
+| Formal verification | Formal-Verification/specification.md | Dafny scope, proof artefacts and implementation traceability |
+
+## 4. Specification family and traceability
+
+The catalogue maps to the Spec framework's thirteen specification areas:
+
+1. General product specification — this catalogue and the product scope.
+2. Functional and non-functional requirements — requirements in each subsystem specification and the roadmap.
+3. UI/UX and design — UI specification.
+4. Architecture and system design — Architecture specification.
+5. Technical specification — Build, Kernel, Runtime and subsystem technology decisions.
+6. Data and interface specification — Architecture, Services, Storage, Network and AI contracts.
+7. Security and privacy — Security specification.
+8. Testing and verification — QA and Formal Verification specifications.
+9. Deployment and operations — Build, Admin and release process.
+10. Situation and exception handling — subsystem failure behaviour and QA requirements.
+11. Project execution and task specification — Roadmap.
+12. Decision and change management — ADRs and pull-request process.
+13. Software structure — this repository layout and subsystem boundaries.
+
+Significant requirements use stable IDs. The intended trace is: requirement → architecture component → implementation module → test or Dafny proof → release evidence.
+
+## 5. Normative language and statuses
+
+- MUST / MUST NOT: mandatory for an approved baseline.
+- SHOULD / SHOULD NOT: recommended; deviations require a recorded rationale when they affect risk or compatibility.
+- MAY: optional.
+- Draft: being authored.
+- Proposed: ready for maintainer review but not approved.
+- Approved: accepted baseline.
+- Superseded: replaced by a later baseline.
+
+Do not label a subsystem implemented merely because its specification is approved.
+
+## 6. Repository development rules
+
+- All changes are proposed on branches and reviewed through pull requests.
+- Main is protected; CI checks will be added as workflows become available.
+- Cross-subsystem interface changes update every affected specification in the same change or linked coordinated pull requests.
+- Upstream code is integrated through package sources, patches, or documented forks; preserve licence and provenance.
+- No untracked binary blobs, downloaded executables, credentials, API tokens, or machine-specific paths in source control.
+- Build outputs and generated artefacts are not committed unless a specification explicitly requires them.
+
+## 7. Open decisions
+
+| ID | Question | Impact | Status |
+|---|---|---|---|
+| WUN-OPEN-001 | Final Ubuntu point-release package snapshot and support policy | Kernel, desktop, package versions and updates | Open |
+| WUN-OPEN-002 | Image build tool and reproducibility level achievable with Ubuntu packaging | Build pipeline | Open |
+| WUN-OPEN-003 | AI agent framework selection after security and capability evaluation | AI services | Open |
+| WUN-OPEN-004 | Default filesystem and installer encryption profile | Storage and deployment | Open |
+| WUN-OPEN-005 | Hardware support matrix beyond first x86-64 target | Drivers and QA | Open |
+| WUN-OPEN-006 | Which Dafny models should later be linked to executable Rust implementations | Verification assurance | Open |
+
+## 8. Related documents
+
+- [Shared specification template](templates/software-specification-template.md)
+- [Architecture](Architecture/specification.md)
+- [Build](Build/specification.md)
+- [Security](Security/specification.md)
+- [QA](QA/specification.md)
+- [Formal verification](Formal-Verification/specification.md)
+- [Roadmap](Roadmap/phase-plan.md)
+- [References](References/references.md)
