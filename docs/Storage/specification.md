@@ -67,13 +67,6 @@ Test partition discovery, clean install, full-disk encryption, mount permissions
 - [Apps](../Apps/specification.md)
 - [Admin](../Admin/specification.md)
 
-## 10. Change history
-
-| Version | Date | Author | Summary | Approval |
-|---|---|---|---|---|
-| 0.1.0 | 2026-12-30 | Project maintainer | Initial storage specification | Proposed |
-
-
 ## 11. Storage capability requirements
 
 The storage and persistence workflows in WUN-COMP-006, WUN-COMP-018, WUN-COMP-044, WUN-COMP-051, WUN-COMP-061 and WUN-COMP-087 are governed by the [capability matrix](../Compatibility/feature-coverage-matrix.md).
@@ -93,8 +86,9 @@ The storage and persistence workflows in WUN-COMP-006, WUN-COMP-018, WUN-COMP-04
 
 Network shares and removable filesystems are not automatically trusted. Apply ownership, mount options, sandbox and user-consent controls appropriate to the protocol and selected desktop integration.
 
-## 12. Change history addendum
+## 12. Change history
 
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial storage specification | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added removable storage, shares, backup, recovery and durability requirements | Proposed |
