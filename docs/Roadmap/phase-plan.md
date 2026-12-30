@@ -1,0 +1,63 @@
+# Wunbuntu Development Roadmap
+
+| Field | Value |
+|---|---|
+| Document ID | WUN-PLAN-001 |
+| Version | 0.1.0 |
+| Status | Proposed |
+| Owner | Project maintainer |
+| Updated | 2026-12-30 |
+
+## 1. Execution policy
+
+The project is specification-first. Each phase has its own scope, deliverables, acceptance evidence and pull request. Cross-phase dependencies must be satisfied before implementation begins. A phase is not complete merely because files or code exist.
+
+## 2. Proposed phases
+
+| Phase | Domain | Main deliverable | Exit gate |
+|---:|---|---|---|
+| 00 | Architecture | Approved product boundaries, trust model, subsystem contracts and ADRs | Maintainer approval; no unresolved critical architecture conflict |
+| 01 | Build | Pinned developer environment, clean build scripts, package manifest and CI skeleton | Clean-checkout build and reproducibility report |
+| 02 | Boot | Bootable base ISO and QEMU UEFI runner | Repeatable boot-to-login smoke test |
+| 03 | Kernel | Selected Ubuntu kernel configuration and update policy | Provenance, config diff, boot and regression tests |
+| 04 | Drivers | Initial target hardware matrix and device integration | Physical hardware evidence for each claimed device family |
+| 05 | Runtime and Services | Base user-space integration, service catalogue and IPC contracts | Service health, permission and contract tests |
+| 06 | Storage and Network | Installer storage, data persistence and desktop connectivity | Encryption/recovery, storage, network and offline tests |
+| 07 | Security baseline | AppArmor, sandboxing, authorization, update security and threat model | Security acceptance suite |
+| 08 | UI | Wunbuntu desktop layout, settings and original visual assets | UX, accessibility and performance acceptance |
+| 09 | Apps | Flathub integration and first-party application set | Install/update/uninstall and permission tests |
+| 10 | Admin and recovery | Update UI, diagnostics, backup/recovery workflows | Fault injection and restore evidence |
+| 11 | AI foundation | Agent framework, sandbox, persistent memory, plugin interface and HITL broker | AI threat and negative test suite |
+| 12 | Formal assurance | Dafny proof models and model-to-code traceability | Independent proof and mapping review |
+| 13 | Release qualification | Full integration, compatibility and release candidate | All mandatory release gates pass |
+
+The phases may overlap only where interfaces are stable and dependencies are explicitly reviewed. The roadmap can be revised through an ADR or approved plan change.
+
+## 3. Pull-request policy
+
+- Each phase is proposed in a distinct feature branch and pull request.
+- Architecture/interface changes update affected specifications.
+- Implementation PRs link requirement IDs and include tests or proof evidence.
+- Main remains protected.
+- Do not merge a phase while mandatory exit criteria are outstanding.
+
+## 4. First milestone
+
+The current foundation PR delivers the proposed architecture and Build specification, all subsystem specification stubs with required sections, initial ADRs, the Dafny assurance boundary and the phased roadmap. It does not implement a bootable OS or claim any runtime feature exists.
+
+## 5. Risks
+
+| ID | Risk | Mitigation |
+|---|---|---|
+| WUN-RISK-001 | Scope grows into a from-scratch kernel and driver ecosystem | Retain upstream kernel and drivers |
+| WUN-RISK-002 | Desktop customizations diverge from KDE and become costly | Prefer configuration, plugins and small patches |
+| WUN-RISK-003 | AI agent has broader access than intended | Unprivileged agent, scoped tools, independent broker and HITL |
+| WUN-RISK-004 | Release cannot be reproduced | Pinned inputs, clean CI runners, provenance and QEMU |
+| WUN-RISK-005 | Security is mistakenly outsourced to antivirus | Keep OS-level security as a release requirement |
+| WUN-RISK-006 | Dafny models are mistaken for full-system proof | State model boundaries and require traceability |
+
+## 6. Change history
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |
