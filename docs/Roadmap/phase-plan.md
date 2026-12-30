@@ -16,9 +16,9 @@ The project is specification-first. Each phase has its own scope, deliverables, 
 
 | Phase | Domain | Main deliverable | Exit gate |
 |---:|---|---|---|
-| 00 | Architecture | Approved product boundaries, trust model, subsystem contracts and ADRs | Maintainer approval; no unresolved critical architecture conflict |
+| 00 | Architecture and product coverage | Approved product boundaries, trust model, subsystem contracts, ADRs and complete first-release capability matrix | Maintainer approval; every capability classified; no unowned MUST item or unresolved critical architecture conflict |
 | 01 | Build | Pinned developer environment, clean build scripts, package manifest and CI skeleton | Clean-checkout build and reproducibility report |
-| 02 | Boot | Bootable base ISO and QEMU UEFI runner | Repeatable boot-to-login smoke test |
+| 02 | Boot and installation | Bootable base ISO, supported installer flow, disk/encryption decisions, first-run path and QEMU UEFI runner | Repeatable clean-install and boot-to-login tests; destructive-operation, data-preservation and recovery tests |
 | 03 | Kernel | Selected Ubuntu kernel configuration and update policy | Provenance, config diff, boot and regression tests |
 | 04 | Drivers | Initial target hardware matrix and device integration | Physical hardware evidence for each claimed device family |
 | 05 | Runtime and Services | Base user-space integration, service catalogue and IPC contracts | Service health, permission and contract tests |
@@ -29,7 +29,7 @@ The project is specification-first. Each phase has its own scope, deliverables, 
 | 10 | Admin and recovery | Update UI, diagnostics, backup/recovery workflows | Fault injection and restore evidence |
 | 11 | AI foundation | Agent framework, sandbox, persistent memory, plugin interface and HITL broker | AI threat and negative test suite |
 | 12 | Formal assurance | Dafny proof models and model-to-code traceability | Independent proof and mapping review |
-| 13 | Release qualification | Full integration, compatibility and release candidate | All mandatory release gates pass |
+| 13 | Release qualification | Full integration, compatibility, capability-matrix reconciliation and release candidate | All MUST capabilities implemented or inherited and verified; approved SHOULD deferrals and published conditional limitations; all mandatory release gates pass |
 
 The phases may overlap only where interfaces are stable and dependencies are explicitly reviewed. The roadmap can be revised through an ADR or approved plan change.
 
@@ -43,7 +43,7 @@ The phases may overlap only where interfaces are stable and dependencies are exp
 
 ## 4. First milestone
 
-The current foundation PR delivers the proposed architecture and Build specification, all subsystem specification stubs with required sections, initial ADRs, the Dafny assurance boundary and the phased roadmap. It does not implement a bootable OS or claim any runtime feature exists.
+The current specification baseline includes the architecture, subsystem specifications, capability/compatibility matrix, installation and first-run specification, initial ADRs, Dafny assurance boundary and phased roadmap. It does not implement a bootable OS or claim any runtime feature exists. Phase 00 must baseline product scope before implementation phases are accepted.
 
 ## 5. Risks
 
