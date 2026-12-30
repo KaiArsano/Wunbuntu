@@ -87,3 +87,30 @@ A proof is accepted only when the Dafny verifier exits successfully on the pinne
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial Dafny formalization plan | Proposed |
+
+
+## 11. Capability traceability and proof boundaries
+
+Formal work is selected from stable requirements in the [capability matrix](../Compatibility/feature-coverage-matrix.md) and subsystem documents. The matrix itself is not a proof obligation, and it is neither necessary nor meaningful to formalize every inherited Linux/KDE capability in Dafny.
+
+| Property family | Candidate requirements | Appropriate assurance | Limitation |
+|---|---|---|---|
+| Privileged-action approval and replay prevention | WUN-ARCH-003, WUN-SEC-005, WUN-COMP-098 | Dafny state machine, service contract tests and adversarial integration tests | Does not prove Polkit, kernel or UI implementation correctness by itself |
+| Capability scope and plugin revocation | WUN-ARCH-004, WUN-SEC-007, WUN-COMP-100 | Dafny policy model, isolation tests and implementation mapping | Does not prove a third-party plugin is benign |
+| Memory scope, retention and deletion | WUN-SEC-009, WUN-STOR-004, WUN-COMP-099 | Dafny lifecycle model, storage transaction tests and deletion/restore tests | Does not prove deletion from external providers or uncontrolled backups |
+| Update and recovery state transitions | WUN-ADM-001 through WUN-ADM-006, WUN-COMP-004 through WUN-COMP-007 | Dafny abstract transition model plus package/image fault-injection tests | Does not prove arbitrary upstream package or filesystem code |
+| Installation destructive-action authorization | WUN-INST-003 through WUN-INST-006, WUN-COMP-001 | Model exact-target confirmation and state transitions plus installer/device tests | Does not prove the underlying installer or storage device is free of defects |
+
+### Additional requirements
+
+| ID | Requirement | Priority | Verification evidence |
+|---|---|---|---|
+| WUN-FORMAL-007 | Each formalization MUST identify the exact subsystem and capability requirement IDs it supports. | Must | Proof-to-requirement map |
+| WUN-FORMAL-008 | Formal verification effort MUST prioritize Wunbuntu-owned security-critical policies and MUST NOT claim to prove inherited Linux/KDE subsystems without a separate verified refinement scope. | Must | Formal-methods review |
+| WUN-FORMAL-009 | A model-to-code mapping MUST identify implementation files, API boundaries, assumptions and tests; the mapping must be reviewed independently. | Must | Refinement/traceability review |
+
+## 12. Change history addendum
+
+| Version | Date | Author | Summary | Approval |
+|---|---|---|---|---|
+| 0.1.1 | 2026-12-30 | Project maintainer | Connected assurance candidates to stable capability and installation requirements | Proposed |
