@@ -1,4 +1,4 @@
-# Wunbuntu Specification Catalogue
+# Fenestra — AI-Native Operating System
 
 | Field | Value |
 |---|---|
@@ -7,17 +7,17 @@
 | Status | Proposed baseline |
 | Owner | Project maintainer |
 | Created | 2026-12-30 |
-| Scope | Wunbuntu product and engineering specifications |
+| Scope | Fenestra product and engineering specifications |
 
 ## 1. Purpose
 
-This catalogue defines the authoritative documentation layout for Wunbuntu. The specifications use the thirteen-area Software Specification structure from the project's Spec framework, tailored to operating-system and distribution engineering. Each subsystem specification follows the shared project template in templates/software-specification-template.md.
+This catalogue defines the authoritative documentation layout for Fenestra. The specifications use the thirteen-area Software Specification structure from the project's Spec framework, tailored to operating-system and distribution engineering. Each subsystem specification follows the shared project template in templates/software-specification-template.md.
 
 Specifications are currently proposals. They become approved baselines only after maintainer review and explicit status change.
 
 ## 2. Product scope
 
-Wunbuntu is an Ubuntu-based desktop distribution with:
+Fenestra is an Ubuntu-based desktop distribution with:
 - an original, Windows-inspired desktop workflow;
 - upstream Linux kernel and driver ecosystem;
 - integrated system services and desktop applications;
@@ -25,7 +25,7 @@ Wunbuntu is an Ubuntu-based desktop distribution with:
 - an AI control plane for command-based, permissioned control of the full supported laptop and explicitly selected browser profiles, with user-controlled memory, sandboxed tools, approval gates and extensible plugins;
 - Dafny models and proofs for suitable software contracts and state machines.
 
-Wunbuntu does not aim to:
+Fenestra does not aim to:
 - reproduce Microsoft's proprietary source code, assets, branding, or undocumented internals;
 - replace the Linux kernel with a new kernel;
 - write a full hardware driver, GPU, audio, or networking ecosystem from scratch;
@@ -46,9 +46,10 @@ Wunbuntu does not aim to:
 | Storage | Storage/specification.md | Block devices, filesystems, encryption and persistence |
 | Network | Network/specification.md | NetworkManager integration, protocol stack and APIs |
 | Security | Security/specification.md | Threat model, access control, sandboxing, updates and AI/browser trust |
-| AI | AI/specification.md | Full-laptop and browser command control, capability catalogue, orchestration, authorization, memory and plugins |
+| AI | AI/specification.md | AI control plane, FCL command execution, full-laptop and browser control, authorization and memory |
+| Languages | AI/language-architecture.md | Human Unix-like shell, AI FCL grammar, command compilation and token-efficiency design |
 | UI | UI/specification.md | Plasma/Wayland desktop, shell, UX, accessibility and settings |
-| Apps | Apps/specification.md | Application APIs, packaging, Flathub and Wunbuntu apps |
+| Apps | Apps/specification.md | Application APIs, packaging, Flathub and Fenestra apps |
 | Admin | Admin/specification.md | Configuration, updates, recovery and device administration |
 | Installation | Installation/specification.md | Media verification, disk setup, install, first run and migration boundaries |
 | Compatibility | Compatibility/feature-coverage-matrix.md | User-facing capability inventory, ownership, scope and release acceptance |
