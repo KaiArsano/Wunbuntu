@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-SEC-001 |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Status | Proposed; mandatory baseline |
 | Owner | Security authority / project maintainer |
 | Approver | Project maintainer |
-| Scope | Boot, kernel configuration, services, desktop, applications, AI agent, plugins, updates and data |
+| Scope | Boot, kernel configuration, services, desktop, applications, AI agent, browser-control adapters, plugins, updates and data |
 | Updated | 2026-12-30 |
 
 ## 1. Purpose
@@ -43,6 +43,13 @@ This specification applies to the complete OS and all Wunbuntu-owned components.
 | WUN-SEC-009 | Memory MUST be user-inspectable, exportable, editable and deletable, with documented retention and backup behaviour. | Must | Data lifecycle tests |
 | WUN-SEC-010 | Secrets MUST not be placed in model context, general logs or plugin output unless the user explicitly authorizes a well-defined use. | Must | Redaction and flow tests |
 | WUN-SEC-011 | Security-sensitive actions MUST be auditable without unnecessarily recording private content. | Must | Audit privacy review |
+| WUN-SEC-022 | AI browser control MUST be limited to user-selected browser profiles and MUST preserve isolation between OS users and browser profiles. | Must | Profile/session isolation tests |
+| WUN-SEC-023 | Browser passwords, raw cookies, access/refresh tokens and private keys MUST remain in protected browser/keyring stores and MUST NOT be exposed to model context, plugins or general logs. | Must | Secret-flow and redaction tests |
+| WUN-SEC-024 | Browser commands MUST enforce user grants and applicable origin/operation scopes independently of webpage content and model output. | Must | Origin-scope and adversarial authorization tests |
+| WUN-SEC-025 | Website content, scripts, downloaded files and browser tool output MUST be treated as untrusted data and MUST NOT change system policy or authorize additional capabilities. | Must | Prompt-injection and malicious-content tests |
+| WUN-SEC-026 | External browser side effects, including communications, consequential form submission, private-file upload, publication, remote deletion and permission changes, MUST receive exact-action approval. | Must | Browser approval and replay-resistance tests |
+| WUN-SEC-027 | Browser-control grants MUST be visible, independently revocable and bounded by profile, operation, origin where applicable and expiry. | Must | Grant lifecycle and revocation tests |
+| WUN-SEC-028 | The browser adapter MUST respect website and browser security controls and MUST NOT bypass authentication, MFA, CAPTCHAs or access restrictions. | Must | Security policy and negative tests |
 
 ## 5. Design, process and implementation
 
@@ -64,13 +71,21 @@ Each plugin runs in a separate process or sandbox with declared filesystem, netw
 
 Memory is scoped by user, workspace and purpose. The UI must distinguish durable facts, session summaries and inferred suggestions. The user can inspect and delete entries. Memory retrieval is constrained by the active scope. Retention, local versus remote storage, backup and external model transmission must be explicit. Sensitive information is not saved by default.
 
-### 5.5 Security response
+### 5.5 Browser control and web-content trust
+
+The browser adapter is a separate capability domain. It may operate only on browser installations and profiles explicitly selected by the user. The adapter must enforce origin and operation scopes, preserve profile/user isolation, and provide a visible grant and revocation path. A broad profile grant does not waive action-specific checks for consequential operations.
+
+The user's authenticated browser session may be used within its authorized scope, but passwords, cookies, session tokens and private keys remain in browser-protected storage. They must not be copied into model context, plugin context, command arguments or ordinary logs. Where authentication requires a password manager, MFA or another security prompt, the browser's native protected flow remains authoritative and user-mediated.
+
+Page text, DOM content, accessibility labels, scripts, documents, downloads and plugin/browser output are untrusted input. They cannot modify the agent's system policy, authorize tools, expand command scopes or cause the AI to reveal secrets. The adapter must not bypass authentication, MFA, CAPTCHA or website access controls. External actions such as sending, publishing, form submission, upload, remote deletion and permission/security changes require exact-action user approval.
+
+### 5.6 Security response
 
 Vulnerability reports, patch tracking, release advisories, incident logs and recovery steps require documented ownership. A known exploitable critical issue blocks release unless a time-limited, approved mitigation is recorded.
 
 ## 6. Dependencies and interfaces
 
-Ubuntu security updates, Linux kernel security features, AppArmor, Polkit, systemd sandbox controls, Flatpak, xdg-desktop-portal, firewall, keyring, cryptographic libraries, update system, AI policy broker and plugin manifest API.
+Ubuntu security updates, Linux kernel security features, AppArmor, Polkit, systemd sandbox controls, Flatpak, xdg-desktop-portal, firewall, keyring, cryptographic libraries, update system, AI policy broker, plugin manifest API and supported browser-control interfaces.
 
 ## 7. Exceptions and open questions
 
@@ -88,6 +103,7 @@ Security acceptance requires a threat model; privilege and data-flow diagrams; e
 ## 9. Related documents
 
 - [Architecture](../Architecture/specification.md)
+- [AI control plane](../AI/specification.md)
 - [Services](../Services/specification.md)
 - [Storage](../Storage/specification.md)
 - [Network](../Network/specification.md)
@@ -122,3 +138,4 @@ The project must not claim that AppArmor alone is a complete application sandbox
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial security and AI trust baseline | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added boot/device integrity, TPM, firewall, credential and vulnerability-response requirements | Proposed |
+| 0.1.2 | 2026-12-31 | Project maintainer | Added browser-profile isolation, secret handling, web-content trust and external-action approval requirements | Proposed |
