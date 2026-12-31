@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-PLAN-001 |
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Status | Proposed |
 | Owner | Project maintainer |
 | Updated | 2026-12-30 |
@@ -63,3 +63,4 @@ The current specification baseline includes the architecture, subsystem specific
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added product coverage and installation acceptance gates | Proposed |
 | 0.1.2 | 2026-12-31 | Project maintainer | Expanded Phase 11 to full-laptop and browser command control | Proposed |
+| 0.1.3 | 2026-12-31 | Project maintainer | Added Unix-like shell and FCL language/parser work to Phase 11 | Proposed |
