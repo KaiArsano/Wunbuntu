@@ -12,7 +12,7 @@
 
 ## 1. Purpose
 
-Define evidence required to show that Wunbuntu's specifications are implemented correctly and that every released image is bootable, maintainable and safe to use.
+Define evidence required to show that Fenestra's specifications are implemented correctly and that every released image is bootable, maintainable and safe to use.
 
 ## 2. Scope
 
