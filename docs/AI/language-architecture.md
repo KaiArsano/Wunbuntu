@@ -92,6 +92,22 @@ A request to create a transaction in a website can compile to a sequence that op
 
 ## 3. Command model
 
+### Minimal grammar
+
+FCL is deliberately line-oriented. A minimal first grammar is:
+
+```ebnf
+program        = command, { newline, command } ;
+command        = open_command | domain_command ;
+open_command   = "open", ("app" | "cli" | "file" | "settings" | "browser"), target, { option } ;
+domain_command = domain, verb, { argument } ;
+domain         = "app" | "browser" | "system" | "process" | "device" | "network" | "storage" | "power" | "settings" | "file" ;
+option         = identifier, value ;
+argument       = quoted_string | typed_reference | typed_value ;
+```
+
+A first parser should reject unknown verbs, excess or missing arguments, unquoted values where a string is required, and references that are expired or from another scope. Strings are never interpreted as shell fragments. The catalogue supplies the concrete schema for each domain/verb pair.
+
 Every FCL line is parsed into a canonical typed operation:
 
 ```
