@@ -6,7 +6,7 @@ The project combines mature Linux infrastructure with Fenestra-owned integration
 
 ## Project status
 
-**Status:** Specification-first; implementation has not started.
+**Status:** Specification-first; the Fenestra OS implementation has not started. The maintainer reports that laptop/browser-control code already exists; it is awaiting inventory, security review and an integration decision.
 
 The current work establishes the system boundaries, technical baseline, subsystem specifications, build approach, and verification gates. A specification being present does not mean its subsystem is implemented, tested, or released.
 
