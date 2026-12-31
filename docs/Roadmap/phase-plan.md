@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-PLAN-001 |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Status | Proposed |
 | Owner | Project maintainer |
 | Updated | 2026-12-30 |
@@ -27,7 +27,7 @@ The project is specification-first. Each phase has its own scope, deliverables, 
 | 08 | UI | Wunbuntu desktop layout, settings and original visual assets | UX, accessibility and performance acceptance |
 | 09 | Apps | Flathub integration and first-party application set | Install/update/uninstall and permission tests |
 | 10 | Admin and recovery | Update UI, diagnostics, backup/recovery workflows | Fault injection and restore evidence |
-| 11 | AI foundation | Agent framework, sandbox, persistent memory, plugin interface and HITL broker | AI threat and negative test suite |
+| 11 | AI control plane | Full-laptop and selected-browser command control, OS/device/browser adapters, capability catalogue, orchestration, sandbox, persistent memory, plugins and approval broker; assess and reuse maintainer-provided code where it passes review | Full laptop/browser command coverage, profile isolation, secret-flow, prompt-injection, authorization, revocation and adversarial test suites |
 | 12 | Formal assurance | Dafny proof models and model-to-code traceability | Independent proof and mapping review |
 | 13 | Release qualification | Full integration, compatibility, capability-matrix reconciliation and release candidate | All MUST capabilities implemented or inherited and verified; approved SHOULD deferrals and published conditional limitations; all mandatory release gates pass |
 
@@ -62,3 +62,4 @@ The current specification baseline includes the architecture, subsystem specific
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added product coverage and installation acceptance gates | Proposed |
+| 0.1.2 | 2026-12-31 | Project maintainer | Expanded Phase 11 to full-laptop and browser command control | Proposed |
