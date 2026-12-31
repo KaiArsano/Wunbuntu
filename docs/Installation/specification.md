@@ -12,9 +12,9 @@
 
 ## 1. Purpose
 
-Define a safe, accessible and recoverable installation experience for Wunbuntu. This document governs the complete user workflow from downloading and verifying installation media through the first usable desktop session.
+Define a safe, accessible and recoverable installation experience for Fenestra. This document governs the complete user workflow from downloading and verifying installation media through the first usable desktop session.
 
-The installer must reuse supported Ubuntu/Kubuntu installation and storage mechanisms wherever possible. Wunbuntu owns product decisions, branding, workflow clarity, validation, documentation and integration tests; it does not create a new partitioning or filesystem stack without a separately approved architecture decision.
+The installer must reuse supported Ubuntu/Kubuntu installation and storage mechanisms wherever possible. Fenestra owns product decisions, branding, workflow clarity, validation, documentation and integration tests; it does not create a new partitioning or filesystem stack without a separately approved architecture decision.
 
 ## 2. Scope and exclusions
 
@@ -95,7 +95,7 @@ The implementation should follow these logical stages, using the upstream instal
 11. **Completion and reboot:** provide clear next steps and remove installation media as required.
 12. **First run:** present essential privacy, update, application-source and optional AI controls, without blocking the desktop.
 
-The exact screens and operations are determined by the selected supported Ubuntu installer. This specification constrains outcomes and safety properties; it does not require Wunbuntu to fork the installer.
+The exact screens and operations are determined by the selected supported Ubuntu installer. This specification constrains outcomes and safety properties; it does not require Fenestra to fork the installer.
 
 ## 6. Disk layout, filesystems and encryption
 
