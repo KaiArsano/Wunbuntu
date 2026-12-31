@@ -16,7 +16,7 @@ Provide a safe, discoverable and maintainable application ecosystem.
 
 ## 2. Scope
 
-The initial app ecosystem combines Ubuntu packages for system components and Flatpak/Flathub for desktop applications. Wunbuntu may provide first-party settings, welcome, software discovery, file-management integration, AI workspace and administration applications. Compatibility with Windows applications is an optional future layer, not a core OS guarantee.
+The initial app ecosystem combines Ubuntu packages for system components and Flatpak/Flathub for desktop applications. Fenestra may provide first-party settings, welcome, software discovery, file-management integration, AI workspace and administration applications. Compatibility with Windows applications is an optional future layer, not a core OS guarantee.
 
 ## 3. Definitions
 
@@ -44,7 +44,7 @@ Use Flatpak and Flathub as the primary graphical app-store channel, with native 
 
 Flatpak sandboxes should remain restrictive by default. Use desktop portals for file selection, opening links, printing, notifications and other supported host integrations. Permissions that request broad filesystem, device or network access must be surfaced to the user.
 
-Rust is the default for new Wunbuntu-owned app logic. Qt/Kirigami and C++ are used when KDE-native UI integration is required. The public SDK should initially be documented integration points, not a promise of a new app ABI.
+Rust is the default for new Fenestra-owned app logic. Qt/Kirigami and C++ are used when KDE-native UI integration is required. The public SDK should initially be documented integration points, not a promise of a new app ABI.
 
 ## 6. Dependencies and interfaces
 
@@ -54,7 +54,7 @@ Flatpak, Flathub, Ubuntu archives, KDE/Qt libraries, desktop portals, D-Bus APIs
 
 | ID | Question | Impact | Owner | Resolution gate |
 |---|---|---|---|---|
-| WUN-APP-OQ-001 | Is a Wunbuntu-branded app catalogue needed, or is KDE Discover configured sufficiently? | Scope and maintenance | Apps/UI | UX prototype |
+| WUN-APP-OQ-001 | Is a Fenestra-branded app catalogue needed, or is KDE Discover configured sufficiently? | Scope and maintenance | Apps/UI | UX prototype |
 | WUN-APP-OQ-002 | What is the policy for third-party repositories and non-Flatpak installers? | Support and security | Apps/Security | Product policy |
 
 ## 8. Verification and acceptance
@@ -91,7 +91,7 @@ WUN-COMP-066 through WUN-COMP-082 in the [capability matrix](../Compatibility/fe
 
 ### Package-source decision rule
 
-Wunbuntu retains the supported package mechanisms of its selected Kubuntu/Ubuntu base. The product may prefer Flatpak for end-user desktop applications, but it must not treat that preference as permission to remove or break Snap or APT dependencies supplied by the base release. The final source policy must be validated against the actual package manifest and installer image.
+Fenestra retains the supported package mechanisms of its selected Kubuntu/Ubuntu base. The product may prefer Flatpak for end-user desktop applications, but it must not treat that preference as permission to remove or break Snap or APT dependencies supplied by the base release. The final source policy must be validated against the actual package manifest and installer image.
 
 ### Compatibility boundary
 

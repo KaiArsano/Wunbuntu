@@ -38,7 +38,7 @@ Initial focus is common x86-64 laptops and desktops. Coverage includes storage c
 
 ## 5. Design, process and implementation
 
-Use upstream Linux device drivers and Ubuntu firmware packages. Device-specific enablement belongs in package selection, kernel configuration, udev rules, firmware integration and desktop configuration. Wunbuntu-specific user-space helpers should be Rust where appropriate. C/C++ integration is used only when required by existing driver or library interfaces.
+Use upstream Linux device drivers and Ubuntu firmware packages. Device-specific enablement belongs in package selection, kernel configuration, udev rules, firmware integration and desktop configuration. Fenestra-specific user-space helpers should be Rust where appropriate. C/C++ integration is used only when required by existing driver or library interfaces.
 
 Modern graphics, GPU, audio and power-management support is a major upstream ecosystem. The project must not promise new proprietary-grade GPU drivers. It should validate Intel, AMD and selected NVIDIA configurations against the chosen upstream and distribution support policies, recording known limitations.
 
@@ -66,7 +66,7 @@ Each claimed device family needs a repeatable probe and operation test, resume/s
 
 ## 11. Capability-matrix requirements
 
-The supported device classes are defined by WUN-COMP-038 through WUN-COMP-055 in the [capability matrix](../Compatibility/feature-coverage-matrix.md). Support is hardware- and release-specific; the existence of an upstream driver does not establish that a device is supported by Wunbuntu.
+The supported device classes are defined by WUN-COMP-038 through WUN-COMP-055 in the [capability matrix](../Compatibility/feature-coverage-matrix.md). Support is hardware- and release-specific; the existence of an upstream driver does not establish that a device is supported by Fenestra.
 
 | ID | Requirement | Priority | Verification evidence |
 |---|---|---|---|

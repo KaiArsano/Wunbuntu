@@ -9,7 +9,7 @@
 
 ## Context
 
-Wunbuntu needs a maintainable Linux foundation with mature hardware enablement, desktop components, security updates, packaging and installation support. Building a new kernel and graphics/device ecosystem would consume project effort without directly delivering the intended desktop and AI product.
+Fenestra needs a maintainable Linux foundation with mature hardware enablement, desktop components, security updates, packaging and installation support. Building a new kernel and graphics/device ecosystem would consume project effort without directly delivering the intended desktop and AI product.
 
 ## Decision
 

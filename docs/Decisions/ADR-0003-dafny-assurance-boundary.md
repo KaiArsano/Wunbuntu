@@ -9,11 +9,11 @@
 
 ## Context
 
-Wunbuntu includes security-sensitive workflows, especially AI approvals, plugin permissions, memory handling and updates. Some of these can be represented as explicit state machines or mathematical contracts.
+Fenestra includes security-sensitive workflows, especially AI approvals, plugin permissions, memory handling and updates. Some of these can be represented as explicit state machines or mathematical contracts.
 
 ## Decision
 
-Use Dafny to model and prove selected Wunbuntu properties. Prioritize approval state transitions, capability scope, plugin lifecycle, memory lifecycle and update-state invariants. Keep executable OS components in Rust/C/C++ and maintain an explicit traceability bridge between each Dafny model and implementation.
+Use Dafny to model and prove selected Fenestra properties. Prioritize approval state transitions, capability scope, plugin lifecycle, memory lifecycle and update-state invariants. Keep executable OS components in Rust/C/C++ and maintain an explicit traceability bridge between each Dafny model and implementation.
 
 Dafny proof success establishes the stated model property under its assumptions. It does not by itself establish that Linux, hardware, upstream software or an implementation conforms to the model. No model-level proof may be described as whole-OS verification.
 

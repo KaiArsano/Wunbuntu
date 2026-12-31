@@ -16,7 +16,7 @@ Provide stable connectivity and clear network controls while reusing the Linux a
 
 ## 2. Scope
 
-The initial product uses the Linux network stack and NetworkManager for desktop network configuration. Existing Ubuntu resolver, DHCP, Wi-Fi, Bluetooth and VPN integration is retained where supported. Wunbuntu adds desktop settings and user-friendly status integration only where needed.
+The initial product uses the Linux network stack and NetworkManager for desktop network configuration. Existing Ubuntu resolver, DHCP, Wi-Fi, Bluetooth and VPN integration is retained where supported. Fenestra adds desktop settings and user-friendly status integration only where needed.
 
 ## 3. Definitions
 

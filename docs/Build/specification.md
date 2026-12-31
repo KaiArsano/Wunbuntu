@@ -48,9 +48,9 @@ Initial target: x86-64 (AMD64) UEFI virtual machines and physical PCs. ARM64 is 
 
 ### 5.1 Toolchain policy
 
-Rust is the default language for Wunbuntu-owned system services and integration tools. C is used where required by the Linux kernel, low-level interfaces or upstream ecosystem. C++ is used where required for KDE/Qt integration and selected desktop components. Tiny architecture-specific assembly is permitted only where an upstream interface or low-level boundary requires it; it must be isolated and reviewed.
+Rust is the default language for Fenestra-owned system services and integration tools. C is used where required by the Linux kernel, low-level interfaces or upstream ecosystem. C++ is used where required for KDE/Qt integration and selected desktop components. Tiny architecture-specific assembly is permitted only where an upstream interface or low-level boundary requires it; it must be isolated and reviewed.
 
-Host build tools may include Rust toolchains, GCC/Clang, LLVM, binutils, CMake/Ninja, Meson, Qt/KDE build tooling, Dafny, Python for build orchestration where justified, package tools and image-generation utilities. Tool versions are locked in the build environment. Python scripts, shell scripts and declarative package manifests are build glue, not alternate implementation languages for core Wunbuntu services.
+Host build tools may include Rust toolchains, GCC/Clang, LLVM, binutils, CMake/Ninja, Meson, Qt/KDE build tooling, Dafny, Python for build orchestration where justified, package tools and image-generation utilities. Tool versions are locked in the build environment. Python scripts, shell scripts and declarative package manifests are build glue, not alternate implementation languages for core Fenestra services.
 
 ### 5.2 Cross-compilation
 
@@ -62,7 +62,7 @@ The pipeline is staged:
 1. validate source tree, manifest and version inputs;
 2. resolve and record package repositories and package versions;
 3. assemble a minimal Ubuntu/Kubuntu root filesystem using the selected supported Ubuntu image tooling;
-4. apply Wunbuntu-owned configuration, packages, artwork and system services;
+4. apply Fenestra-owned configuration, packages, artwork and system services;
 5. generate bootable ISO and, where required, virtual disk images;
 6. generate checksums, SBOM, source/provenance metadata and build logs;
 7. boot the image with QEMU and UEFI firmware;

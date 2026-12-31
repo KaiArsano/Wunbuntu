@@ -32,7 +32,7 @@ Initial scope is x86-64 UEFI boot of an Ubuntu/Kubuntu-derived image. Legacy BIO
 | ID | Requirement or rule | Priority | Verification evidence |
 |---|---|---|---|
 | WUN-BOOT-001 | The initial image MUST boot on x86-64 UEFI systems supported by the selected Ubuntu base. | Must | QEMU and hardware boot matrix |
-| WUN-BOOT-002 | Wunbuntu MUST reuse the supported Ubuntu bootloader and signed boot chain unless an ADR approves a change. | Must | Package and signature inspection |
+| WUN-BOOT-002 | Fenestra MUST reuse the supported Ubuntu bootloader and signed boot chain unless an ADR approves a change. | Must | Package and signature inspection |
 | WUN-BOOT-003 | Boot failure MUST provide a diagnosable recovery path without silently discarding user data. | Must | Fault-injection and recovery tests |
 | WUN-BOOT-004 | Kernel, initramfs and boot parameters MUST be versioned and traceable to the image manifest. | Must | Image manifest audit |
 | WUN-BOOT-005 | Boot-time secrets MUST NOT be placed in world-readable configuration or logs. | Must | Image inspection |
@@ -41,7 +41,7 @@ Initial scope is x86-64 UEFI boot of an Ubuntu/Kubuntu-derived image. Legacy BIO
 
 The initial boot flow is firmware → distribution shim/bootloader where required → Linux kernel and initramfs → root filesystem discovery and mount → systemd PID 1 → required system services → display manager → Wayland session → Plasma shell. The exact chain and secure-boot configuration are inherited from the selected Ubuntu/Kubuntu release and documented in the image manifest.
 
-Wunbuntu should change boot artwork and menu defaults only through supported configuration. Recovery entries and previous known-good kernel options should remain available. Kernel command-line parameters must be minimal and tracked. Boot splash must not hide unrecoverable boot errors from logs.
+Fenestra should change boot artwork and menu defaults only through supported configuration. Recovery entries and previous known-good kernel options should remain available. Kernel command-line parameters must be minimal and tracked. Boot splash must not hide unrecoverable boot errors from logs.
 
 ## 6. Dependencies and interfaces
 

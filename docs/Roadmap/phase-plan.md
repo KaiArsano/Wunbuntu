@@ -1,9 +1,9 @@
-# Wunbuntu Development Roadmap
+# Fenestra Development Roadmap
 
 | Field | Value |
 |---|---|
 | Document ID | WUN-PLAN-001 |
-| Version | 0.1.1 |
+| Version | 0.1.3 |
 | Status | Proposed |
 | Owner | Project maintainer |
 | Updated | 2026-12-30 |
@@ -24,10 +24,10 @@ The project is specification-first. Each phase has its own scope, deliverables, 
 | 05 | Runtime and Services | Base user-space integration, service catalogue and IPC contracts | Service health, permission and contract tests |
 | 06 | Storage and Network | Installer storage, data persistence and desktop connectivity | Encryption/recovery, storage, network and offline tests |
 | 07 | Security baseline | AppArmor, sandboxing, authorization, update security and threat model | Security acceptance suite |
-| 08 | UI | Wunbuntu desktop layout, settings and original visual assets | UX, accessibility and performance acceptance |
+| 08 | UI | Fenestra desktop layout, settings and original visual assets | UX, accessibility and performance acceptance |
 | 09 | Apps | Flathub integration and first-party application set | Install/update/uninstall and permission tests |
 | 10 | Admin and recovery | Update UI, diagnostics, backup/recovery workflows | Fault injection and restore evidence |
-| 11 | AI foundation | Agent framework, sandbox, persistent memory, plugin interface and HITL broker | AI threat and negative test suite |
+| 11 | AI-native language and control plane | Unix-like human shell boundary; FCL grammar/parser/type checker; natural-language-to-FCL planning; full-laptop and browser adapters; command catalogue; sandbox; persistent memory; plugins; authorization broker; audit and reuse review of maintainer-provided code | Parser/type-system suite; shell/FCL isolation; full laptop/browser command trace; profile isolation; secret-flow; prompt-injection; approval/revocation and adversarial test suites; token-efficiency benchmark |
 | 12 | Formal assurance | Dafny proof models and model-to-code traceability | Independent proof and mapping review |
 | 13 | Release qualification | Full integration, compatibility, capability-matrix reconciliation and release candidate | All MUST capabilities implemented or inherited and verified; approved SHOULD deferrals and published conditional limitations; all mandatory release gates pass |
 
@@ -62,3 +62,5 @@ The current specification baseline includes the architecture, subsystem specific
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial phased roadmap | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added product coverage and installation acceptance gates | Proposed |
+| 0.1.2 | 2026-12-31 | Project maintainer | Expanded Phase 11 to full-laptop and browser command control | Proposed |
+| 0.1.3 | 2026-12-31 | Project maintainer | Added Unix-like shell and FCL language/parser work to Phase 11 | Proposed |
