@@ -43,13 +43,6 @@ This specification applies to the complete OS and all Wunbuntu-owned components.
 | WUN-SEC-009 | Memory MUST be user-inspectable, exportable, editable and deletable, with documented retention and backup behaviour. | Must | Data lifecycle tests |
 | WUN-SEC-010 | Secrets MUST not be placed in model context, general logs or plugin output unless the user explicitly authorizes a well-defined use. | Must | Redaction and flow tests |
 | WUN-SEC-011 | Security-sensitive actions MUST be auditable without unnecessarily recording private content. | Must | Audit privacy review |
-| WUN-SEC-022 | AI browser control MUST be limited to user-selected browser profiles and MUST preserve isolation between OS users and browser profiles. | Must | Profile/session isolation tests |
-| WUN-SEC-023 | Browser passwords, raw cookies, access/refresh tokens and private keys MUST remain in protected browser/keyring stores and MUST NOT be exposed to model context, plugins or general logs. | Must | Secret-flow and redaction tests |
-| WUN-SEC-024 | Browser commands MUST enforce user grants and applicable origin/operation scopes independently of webpage content and model output. | Must | Origin-scope and adversarial authorization tests |
-| WUN-SEC-025 | Website content, scripts, downloaded files and browser tool output MUST be treated as untrusted data and MUST NOT change system policy or authorize additional capabilities. | Must | Prompt-injection and malicious-content tests |
-| WUN-SEC-026 | External browser side effects, including communications, consequential form submission, private-file upload, publication, remote deletion and permission changes, MUST receive exact-action approval. | Must | Browser approval and replay-resistance tests |
-| WUN-SEC-027 | Browser-control grants MUST be visible, independently revocable and bounded by profile, operation, origin where applicable and expiry. | Must | Grant lifecycle and revocation tests |
-| WUN-SEC-028 | The browser adapter MUST respect website and browser security controls and MUST NOT bypass authentication, MFA, CAPTCHAs or access restrictions. | Must | Security policy and negative tests |
 
 ## 5. Design, process and implementation
 
@@ -127,6 +120,13 @@ The security expectations in WUN-COMP-083 through WUN-COMP-096 are part of the [
 | WUN-SEC-019 | Security diagnostics and audit records MUST be reviewable while minimizing sensitive prompt, document, credential and personal-content collection. | Must | Logging/data-flow audit |
 | WUN-SEC-020 | Biometric and hardware-backed security features MUST remain conditional on supported hardware and a tested fallback authentication route. | Conditional | Device-specific security tests |
 | WUN-SEC-021 | Security controls MUST be tested in negative cases, including disabled profiles, stale credentials, untrusted packages, unauthorized network listeners and revoked plugin permissions. | Must | Adversarial/security test suite |
+| WUN-SEC-022 | AI browser control MUST be limited to user-selected browser profiles and MUST preserve isolation between OS users and browser profiles. | Must | Profile/session isolation tests |
+| WUN-SEC-023 | Browser passwords, raw cookies, access/refresh tokens and private keys MUST remain in protected browser/keyring stores and MUST NOT be exposed to model context, plugins or general logs. | Must | Secret-flow and redaction tests |
+| WUN-SEC-024 | Browser commands MUST enforce user grants and applicable origin/operation scopes independently of webpage content and model output. | Must | Origin-scope and adversarial authorization tests |
+| WUN-SEC-025 | Website content, scripts, downloaded files and browser tool output MUST be treated as untrusted data and MUST NOT change system policy or authorize additional capabilities. | Must | Prompt-injection and malicious-content tests |
+| WUN-SEC-026 | External browser side effects, including communications, consequential form submission, private-file upload, publication, remote deletion and permission changes, MUST receive exact-action approval. | Must | Browser approval and replay-resistance tests |
+| WUN-SEC-027 | Browser-control grants MUST be visible, independently revocable and bounded by profile, operation, origin where applicable and expiry. | Must | Grant lifecycle and revocation tests |
+| WUN-SEC-028 | The browser adapter MUST respect website and browser security controls and MUST NOT bypass authentication, MFA, CAPTCHAs or access restrictions. | Must | Security policy and negative tests |
 
 ### Security terminology and scope
 
