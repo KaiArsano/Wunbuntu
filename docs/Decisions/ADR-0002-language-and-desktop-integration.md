@@ -19,6 +19,8 @@ The project prefers Rust but must integrate with a Linux ecosystem in which the 
 - Architecture-specific assembly is limited to small, isolated low-level stubs when unavoidable.
 - Qt Quick/Kirigami and QML are permitted for declarative KDE UI integration; this does not create a general additional core implementation language.
 - Avoid replacing upstream subsystems merely to achieve language uniformity.
+- The human-facing command line remains a Unix-like shell; the AI-facing Fenestra Command Language (FCL) is a domain-specific command DSL/IR, not a general-purpose implementation language or a replacement for Rust, C or C++.
+- FCL command plans are parsed into typed operations and dispatched through capability interfaces; they are never evaluated by a shell.
 
 ## Consequences
 
