@@ -15,7 +15,7 @@ The current work establishes the system boundaries, technical baseline, subsyste
 - A familiar desktop workflow: application launcher, taskbar/panel, window management, file management, settings, notifications, accessibility, keyboard navigation, and desktop search.
 - Ubuntu and Linux foundations for hardware support, networking, device management, updates, and application compatibility.
 - A configurable desktop with original Wunbuntu visual assets and interaction design.
-- An integrated AI agent with scoped persistent memory, sandboxed tools, explicit approval for consequential actions, and an extensible plugin/MCP interface.
+- An integrated, command-based AI control plane for the full supported laptop and explicitly selected browser profiles, with scoped permissions, user-controlled memory, sandboxed tools, explicit approval for consequential actions, and an extensible plugin/MCP interface.
 - Flatpak and Flathub as an application distribution channel, alongside Ubuntu package management for system components.
 - Formal specifications and Dafny verification for suitable state machines, policies, invariants, and service contracts.
 
@@ -25,7 +25,7 @@ The initial product is a Linux distribution / desktop platform built on an upstr
 
 ## Specifications
 
-See [docs/README.md](docs/README.md) for the specification catalogue, architecture, subsystem boundaries, build plan, verification strategy, and roadmap. The [platform capability and compatibility matrix](docs/Compatibility/feature-coverage-matrix.md) defines what Wunbuntu intends to provide, inherit, defer, or exclude when evaluated as an alternative to Windows 11 and Ubuntu/Kubuntu. The [installation specification](docs/Installation/specification.md) defines the installer and first-run requirements.
+See [docs/README.md](docs/README.md) for the specification catalogue, architecture, subsystem boundaries, build plan, verification strategy, and roadmap. The [AI control-plane specification](docs/AI/specification.md) defines command-based control of the supported laptop and authorized browser profiles. The [platform capability and compatibility matrix](docs/Compatibility/feature-coverage-matrix.md) defines what Wunbuntu intends to provide, inherit, defer, or exclude when evaluated as an alternative to Windows 11 and Ubuntu/Kubuntu. The [installation specification](docs/Installation/specification.md) defines the installer and first-run requirements.
 
 ## Development policy
 
