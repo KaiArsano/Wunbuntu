@@ -39,7 +39,7 @@ Includes settings integration, user/device administration, package and security 
 
 ## 5. Design, process and implementation
 
-Retain apt and the supported Ubuntu update system for base packages. The Wunbuntu settings UI can orchestrate supported operations, show progress and explain failures; it must not implement its own package resolver. Configuration changes and privileged operations go through the system authorization flow.
+Retain apt and the supported Ubuntu update system for base packages. The Fenestra settings UI can orchestrate supported operations, show progress and explain failures; it must not implement its own package resolver. Configuration changes and privileged operations go through the system authorization flow.
 
 Recovery should include booting a previous supported kernel when available, entering a recovery environment, repairing package state and restoring user backups. Atomic rollback or filesystem snapshot features are introduced only if the selected filesystem and boot/update stack can support them reliably.
 
@@ -52,7 +52,7 @@ Ubuntu package tools and repositories, systemd, bootloader, storage, Polkit, upd
 | ID | Question | Impact | Owner | Resolution gate |
 |---|---|---|---|---|
 | WUN-ADM-OQ-001 | What rollback mechanism is supported by the initial filesystem and image format? | Recovery | Admin/Storage | Prototype |
-| WUN-ADM-OQ-002 | What support lifetime and release cadence will Wunbuntu publish? | Maintenance | Project authority | Release policy |
+| WUN-ADM-OQ-002 | What support lifetime and release cadence will Fenestra publish? | Maintenance | Project authority | Release policy |
 
 ## 8. Verification and acceptance
 
