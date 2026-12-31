@@ -21,6 +21,8 @@ The project prefers Rust but must integrate with a Linux ecosystem in which the 
 - Avoid replacing upstream subsystems merely to achieve language uniformity.
 - The human-facing command line remains a Unix-like shell; the AI-facing Fenestra Command Language (FCL) is a domain-specific command DSL/IR, not a general-purpose implementation language or a replacement for Rust, C or C++.
 - FCL command plans are parsed into typed operations and dispatched through capability interfaces; they are never evaluated by a shell.
+- The human-facing command line remains a Unix-like shell; the AI-facing Fenestra Command Language (FCL) is a domain-specific command DSL/IR, not a general-purpose implementation language or a replacement for Rust, C or C++.
+- FCL command plans are parsed into typed operations and dispatched through capability interfaces; they are never evaluated by a shell.
 
 ## Consequences
 
