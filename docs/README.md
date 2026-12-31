@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-DOC-000 |
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Status | Proposed baseline |
 | Owner | Project maintainer |
 | Created | 2026-12-30 |
@@ -22,7 +22,8 @@ Fenestra is an Ubuntu-based desktop distribution with:
 - upstream Linux kernel and driver ecosystem;
 - integrated system services and desktop applications;
 - Flatpak / Flathub application distribution;
-- an AI control plane for command-based, permissioned control of the full supported laptop and explicitly selected browser profiles, with user-controlled memory, sandboxed tools, approval gates and extensible plugins;
+- two distinct language surfaces: a familiar Unix-like shell for people and Fenestra Command Language (FCL), a compact typed command DSL for AI control of the supported laptop and authorized browser profiles;
+- an AI control plane that compiles natural-language goals into FCL plans and executes them through typed capability adapters, scoped permissions, user-controlled memory, sandboxed tools and approval gates;
 - Dafny models and proofs for suitable software contracts and state machines.
 
 Fenestra does not aim to:
@@ -132,3 +133,4 @@ The current target is a comprehensive Linux desktop alternative, not a binary-co
 |---|---|---|---|---|
 | 0.1.1 | 2026-12-30 | Project maintainer | Added compatibility matrix and installation specification to the catalogue | Proposed |
 | 0.1.2 | 2026-12-31 | Project maintainer | Added the dedicated AI control-plane specification and laptop/browser scope | Proposed |
+| 0.1.3 | 2026-12-31 | Project maintainer | Added FCL language architecture and the Fenestra dual-language model | Proposed |
