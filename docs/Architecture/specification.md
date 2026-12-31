@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-ARCH-001 |
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Status | Proposed |
 | Owner | Project maintainer / architecture authority |
 | Approver | Project maintainer |
@@ -131,3 +131,4 @@ The platform's goal is a comprehensive alternative at the user-workflow level. I
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial architecture baseline | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added product capability traceability and compatibility boundary | Proposed |
 | 0.1.2 | 2026-12-31 | Project maintainer | Added explicit full-laptop and selected-browser AI adapter boundaries | Proposed |
+| 0.1.3 | 2026-12-31 | Project maintainer | Added the two-language Fenestra interaction and FCL execution boundary | Proposed |
