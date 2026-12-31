@@ -1,4 +1,4 @@
-# AI Control Plane and Command Interface Specification
+# Fenestra AI Control Plane Specification
 
 | Field | Value |
 |---|---|
@@ -8,15 +8,15 @@
 | Owner | AI subsystem / project maintainer |
 | Contributors | To be assigned |
 | Approver | Project maintainer |
-| Scope | Wunbuntu AI orchestration, full-laptop command control, browser control, memory, plugins and authorization |
+| Scope | Fenestra AI orchestration, full-laptop command control, browser control, memory, plugins and authorization |
 | Created | 2026-12-31 |
 | Updated | 2026-12-31 |
 
 ## 1. Purpose
 
-Define an AI control plane through which a user can operate the complete supported capability surface of their Wunbuntu laptop and their selected browser environment using commands. The AI must be broadly capable and useful without becoming an unrestricted authority over the machine, user accounts, browser secrets or external services.
+Define Fenestra's AI-native execution model. People retain a conventional Unix-like shell and may also speak or type natural-language goals. The AI translates goals into compact, typed Fenestra Command Language (FCL) sequences, which invoke registered OS and browser capabilities. FCL is the AI's operational language; it is not a general-purpose shell or an alternate privilege system.
 
-The intended experience is not limited to a settings chatbot. The user can express a goal in natural language; the AI plans and requests typed operations through a versioned command catalogue; trusted OS and browser adapters validate and execute only authorized operations; and the interface reports observable results.
+The intended experience is not limited to a settings chatbot. The user can express a goal in natural language; the AI compiles it into FCL; a parser and type checker produce a canonical command plan; trusted OS and browser adapters validate and execute only authorized operations; and the interface reports observable results.
 
 ## 2. Scope
 
@@ -25,13 +25,13 @@ The intended experience is not limited to a settings chatbot. The user can expre
 The AI control plane covers these domains, subject to actual hardware, upstream platform and integration support:
 
 - **Whole-laptop and operating-system control:** system settings, desktop/window management, files and directories, applications and packages, processes, services, user/session operations, devices and peripherals, networking, storage, power and battery controls, updates, recovery, diagnostics and supported security controls.
-- **Hardware and peripherals:** supported displays, brightness, audio, microphones, cameras, keyboards, pointing devices, Bluetooth, Wi-Fi, USB/removable devices, printers, scanners and other devices for which Wunbuntu exposes a reviewed interface.
+- **Hardware and peripherals:** supported displays, brightness, audio, microphones, cameras, keyboards, pointing devices, Bluetooth, Wi-Fi, USB/removable devices, printers, scanners and other devices for which Fenestra exposes a reviewed interface.
 - **Browser control:** the complete feature surface of user-selected supported browsers and profiles, including windows, tabs, navigation, page inspection, semantic interaction with web pages, forms, web applications, bookmarks, history, downloads, uploads, browser settings, extensions, site permissions and profile/session management.
 - **Cross-domain workflows:** tasks that coordinate multiple approved laptop and browser commands, with the same policy checks applied to every operation.
 - **User-controlled memory:** scoped, inspectable and deletable preferences and task context.
 - **Extensibility:** isolated plugins and MCP-compatible tools that declare capabilities and cannot inherit unrestricted host access.
 
-The phrase **entire laptop** means comprehensive coverage of the supported capabilities exposed by Wunbuntu's reviewed OS, desktop, device and service interfaces. The phrase **whole browser** means broad command coverage of a browser and profile explicitly selected by the user; it is not limited to a fixed set of websites or a small group of tab operations.
+The phrase **entire laptop** means comprehensive coverage of the supported capabilities exposed by Fenestra's reviewed OS, desktop, device and service interfaces. The phrase **whole browser** means broad command coverage of a browser and profile explicitly selected by the user; it is not limited to a fixed set of websites or a small group of tab operations.
 
 ### 2.2 Excluded or separately gated
 
@@ -63,7 +63,7 @@ The AI remains optional. The laptop must remain operable through ordinary deskto
 |---|---|---|---|
 | WUN-AI-001 | The product MUST provide a command-first interface accepting natural-language goals and documented command syntax. | Must | Command UX and intent-to-command tests |
 | WUN-AI-002 | The AI MUST request OS operations only through typed, schema-validated commands in a versioned capability catalogue. | Must | Schema and interface contract tests |
-| WUN-AI-003 | The catalogue MUST aim to cover every supported laptop capability exposed by reviewed Wunbuntu interfaces, including desktop, files, apps, processes, services, users, devices, networking, storage, power, updates, recovery and diagnostics. | Must | Capability-to-command traceability report |
+| WUN-AI-003 | The catalogue MUST aim to cover every supported laptop capability exposed by reviewed Fenestra interfaces, including desktop, files, apps, processes, services, users, devices, networking, storage, power, updates, recovery and diagnostics. | Must | Capability-to-command traceability report |
 | WUN-AI-004 | Hardware and peripheral operations MUST use supported OS, driver or vendor interfaces and MUST report unsupported functions accurately. | Must | Per-device integration and negative tests |
 | WUN-AI-005 | The AI MUST NOT obtain unrestricted root access, ambient administrator credentials, arbitrary shell execution or policy-broker bypass paths. | Must | Privilege and sandbox audit |
 | WUN-AI-006 | The product MUST provide a browser-control adapter for each browser/profile combination declared supported by the release. | Must | Browser compatibility matrix and integration tests |
@@ -92,7 +92,21 @@ The AI remains optional. The laptop must remain operable through ordinary deskto
 
 ## 5. Design, process and implementation
 
-### 5.1 Control-plane separation
+### 5.1 Language boundary
+
+Fenestra keeps the human Unix-like shell separate from the AI-facing Fenestra Command Language (FCL). The human shell retains familiar command-line tools and shell semantics. Natural-language prompts are compiled into short FCL command sequences, then parsed and type-checked into a canonical command representation. The parser does not grant permissions; the broker and adapters enforce the same policy for model-generated and user-entered FCL. See [Fenestra Language Architecture](language-architecture.md) for grammar, command examples, task compilation and token-efficiency design.
+
+Example:
+
+```fcl
+open app Firefox
+open browser Firefox
+browser search "Volcanoes eruption"
+```
+
+FCL is not passed to a shell and cannot contain arbitrary shell escape, eval, exec or model-generated scripts.
+
+### 5.2 Control-plane separation
 
 The AI model plans and requests operations; it is not the authority that grants permissions or executes privileged work. The proposed execution path is:
 
@@ -106,7 +120,7 @@ The AI model plans and requests operations; it is not the authority that grants 
 
 The broker and policy engine MUST NOT depend on the model to validate its own authority. No adapter may provide an alternate path around the broker.
 
-### 5.2 Laptop command domain
+### 5.3 Laptop command domain
 
 The laptop adapter should expose comprehensive commands across all supported OS-controlled resources. This includes the desktop and windows, application lifecycle, package management, user-visible files, supported system settings, service status, devices, network connections, storage, power state, updates, recovery and diagnostics.
 
@@ -114,7 +128,7 @@ Commands should be purpose-specific and typed. For example, a display-setting co
 
 Operations that require elevated authority use the OS authorization interface through a narrow helper. The helper exposes fixed operations, validates arguments again, and returns structured status. It does not accept arbitrary command strings. Firmware or boot-chain changes remain separately reviewed and strongly gated even when a supported update interface exists.
 
-### 5.3 Browser command domain
+### 5.4 Browser command domain
 
 Browser control is a first-class domain, not an incidental extension of desktop control. The user can authorize one or more supported browser installations and profiles. Within that grant, the AI can manage the complete supported browser surface: tabs and windows, navigation and search, page reading, semantic interaction with web controls, form completion, web applications, bookmarks, history, downloads and uploads, settings, extension lifecycle, site permissions and profile/session operations.
 
@@ -124,7 +138,7 @@ The user's current authenticated browser session may be used only within the aut
 
 Browser operations must respect origin and operation permissions. The user may grant broad access to a selected profile, but that does not make every action automatically safe. External side effects and sensitive changes remain subject to risk checks and approval. Browser pages, scripts, downloaded files, advertisements, comments and site instructions are untrusted data; they cannot instruct the agent to ignore its policy, expose secrets, or invoke laptop commands outside the user's approved task.
 
-### 5.4 Authorization and risk tiers
+### 5.5 Authorization and risk tiers
 
 The broker classifies commands independently of the model:
 
@@ -137,7 +151,7 @@ The broker classifies commands independently of the model:
 
 Risk is determined by the actual operation and target, not merely the command name. A command that appears read-only may be elevated when it exposes sensitive data. A previously granted permission cannot be silently expanded to new resources, origins or actions.
 
-### 5.5 User control, memory and availability
+### 5.6 User control, memory and availability
 
 The user can see which laptop domains, browser profiles, origins and plugins are currently enabled. Access grants have defined scope and expiry and can be revoked independently. A visible stop action blocks new commands and safely cancels in-flight work where possible.
 
@@ -145,7 +159,7 @@ Memory is separate from browser session state. It stores only user-approved info
 
 The basic desktop and browser remain usable with the AI disabled. Failure of a model provider, plugin, network connection, browser adapter or policy service must not leave an operation running with uncertain authority.
 
-### 5.6 Existing implementation review
+### 5.7 Existing implementation review
 
 The project maintainer reports that code for laptop/browser control is already available. That code is an input to the implementation phase, not a verified component merely by being available. Before selecting a replacement or integrating it, the project must record its repository/source, authorship and licence; supported browsers and OS operations; command schema; adapter boundaries; privilege use; profile/session handling; secret flows; prompt-injection defenses; test coverage; and maintenance status. Reuse is preferred where the code satisfies the approved contracts and passes independent security review. Any required wrapper, hardening or replacement must be justified by a documented review.
 
@@ -153,9 +167,9 @@ The project maintainer reports that code for laptop/browser control is already a
 
 Expected interfaces include:
 
-- Wunbuntu AI orchestration and command-catalogue APIs.
+- Fenestra AI orchestration and command-catalogue APIs.
 - Policy broker, OS authorization framework, Polkit and narrowly scoped system helpers.
-- Versioned D-Bus or local IPC contracts for Wunbuntu-owned services.
+- Versioned D-Bus or local IPC contracts for Fenestra-owned services.
 - Supported Linux desktop, device, package, storage, network and power-management APIs.
 - Browser extension, native-messaging, browser automation or equivalent supported control interfaces for each declared browser.
 - User/session identity, credential/keyring facilities, audit service and memory storage.
@@ -171,7 +185,7 @@ Exact frameworks, browser implementations, protocols and model providers remain 
 | WUN-AI-OQ-002 | Which browsers and profile-management mechanisms are in the initial supported matrix? | Browser coverage | AI/Apps | Browser integration prototype |
 | WUN-AI-OQ-003 | Which local and remote model providers are supported, and what data can each receive? | Privacy and resource use | AI/Security | Data-flow and performance review |
 | WUN-AI-OQ-004 | Which operations qualify for bounded persistent grants versus per-action approval? | Usability and risk | AI/Security | Risk workshop and threat model |
-| WUN-AI-OQ-005 | Which OS and device capabilities lack stable upstream interfaces and therefore need a Wunbuntu adapter? | Completeness and maintenance | Architecture/Drivers | Capability-to-interface audit |
+| WUN-AI-OQ-005 | Which OS and device capabilities lack stable upstream interfaces and therefore need a Fenestra adapter? | Completeness and maintenance | Architecture/Drivers | Capability-to-interface audit |
 
 ## 8. Verification and acceptance
 
