@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-AI-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | Proposed |
 | Owner | AI subsystem / project maintainer |
 | Contributors | To be assigned |
@@ -225,3 +225,4 @@ No claim of full laptop or browser control is permitted until the supported hard
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-31 | Project maintainer | Initial proposed AI control-plane specification for full-laptop and browser command control | Proposed |
+| 0.1.1 | 2026-12-31 | Project maintainer | Defined Unix-like human shell boundary and FCL-based AI command execution | Proposed |
