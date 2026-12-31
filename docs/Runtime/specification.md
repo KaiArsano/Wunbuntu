@@ -16,7 +16,7 @@ Define the user-space foundation on which system services, desktop sessions and 
 
 ## 2. Scope
 
-Use the user-space runtime supplied and maintained by the chosen Ubuntu base: glibc or the release-supported libc choice, core utilities, systemd, PAM, user-session infrastructure and distribution package management. Wunbuntu does not develop a replacement C library, dynamic linker, shell or process runtime in the initial product.
+Use the user-space runtime supplied and maintained by the chosen Ubuntu base: glibc or the release-supported libc choice, core utilities, systemd, PAM, user-session infrastructure and distribution package management. Fenestra does not develop a replacement C library, dynamic linker, shell or process runtime in the initial product.
 
 ## 3. Definitions
 
@@ -31,14 +31,14 @@ Use the user-space runtime supplied and maintained by the chosen Ubuntu base: gl
 | ID | Requirement or rule | Priority | Verification evidence |
 |---|---|---|---|
 | WUN-RUNTIME-001 | The base runtime MUST remain compatible with the selected Ubuntu release package ABI. | Must | Package and ABI checks |
-| WUN-RUNTIME-002 | Wunbuntu services MUST declare runtime dependencies and service identities. | Must | Package/unit review |
+| WUN-RUNTIME-002 | Fenestra services MUST declare runtime dependencies and service identities. | Must | Package/unit review |
 | WUN-RUNTIME-003 | User applications MUST NOT require root for ordinary session operation. | Must | Integration tests |
 | WUN-RUNTIME-004 | Session startup failures MUST be isolated and logged without exposing secrets. | Must | Fault injection |
 | WUN-RUNTIME-005 | Custom runtime replacements MUST require an architecture decision and compatibility test plan. | Must | ADR review |
 
 ## 5. Design, process and implementation
 
-Use the distribution's runtime and process model. Wunbuntu-owned system daemons and core policy services are implemented primarily in Rust. C/C++ is used where required by Linux, Qt/KDE or mature libraries. Existing user tools remain available; Wunbuntu may provide a user-friendly terminal, settings UI and shell integration without replacing POSIX interfaces.
+Use the distribution's runtime and process model. Fenestra-owned system daemons and core policy services are implemented primarily in Rust. C/C++ is used where required by Linux, Qt/KDE or mature libraries. Existing user tools remain available; Fenestra may provide a user-friendly terminal, settings UI and shell integration without replacing POSIX interfaces.
 
 Processes are started by systemd or the user-session service manager. Service units declare dependencies, restart policies, filesystem access and hardening options. Desktop applications are not started as privileged services. User session startup must not block on optional AI or network services.
 
@@ -77,7 +77,7 @@ The identity and session workflows in WUN-COMP-083 through WUN-COMP-085 and WUN-
 | WUN-RUNTIME-010 | Language, locale, keyboard layout and input-method settings MUST persist per the documented system/user configuration model. | Must | Locale persistence tests |
 | WUN-RUNTIME-011 | Biometric login MAY be exposed only through a maintained, supported authentication path with an explicit fallback credential. | Conditional | Device-specific authentication tests |
 | WUN-RUNTIME-012 | Failure of optional session components MUST NOT prevent access to a recovery shell or supported desktop session. | Must | Session fault-injection tests |
-| WUN-RUNTIME-013 | Session startup MUST NOT launch Wunbuntu AI tools with ambient root privileges or inherited administrator credentials. | Must | Process identity/credential audit |
+| WUN-RUNTIME-013 | Session startup MUST NOT launch Fenestra AI tools with ambient root privileges or inherited administrator credentials. | Must | Process identity/credential audit |
 
 The first release is local-account-first. Online identity, directory login and enterprise identity integration remain optional until separately specified, threat-modelled and tested. The project must not imply Microsoft account, Entra ID or Windows domain feature equivalence from ordinary local Linux accounts.
 
