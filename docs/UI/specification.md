@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-UI-001 |
-| Version | 0.1.3 |
+| Version | 0.1.4 |
 | Status | Proposed |
 | Owner | Desktop experience |
 | Approver | Project maintainer |
@@ -152,3 +152,4 @@ The UI must implement the user workflows identified by WUN-COMP-011 through WUN-
 | 0.1.1 | 2026-12-30 | Project maintainer | Added desktop workflow, accessibility and capability-matrix requirements | Proposed |
 | 0.1.2 | 2026-12-30 | Project maintainer | Specified AI command-only control across supported OS capabilities with strict authorization and UI safeguards | Proposed |
 | 0.1.3 | 2026-12-31 | Project maintainer | Expanded command-only AI control to full supported laptop and browser-profile domains | Proposed |
+| 0.1.4 | 2026-12-31 | Project maintainer | Separated the Unix-like human shell from direct and AI-generated FCL plans | Proposed |
