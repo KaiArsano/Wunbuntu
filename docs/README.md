@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-DOC-000 |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Status | Proposed baseline |
 | Owner | Project maintainer |
 | Created | 2026-12-30 |
@@ -22,7 +22,7 @@ Wunbuntu is an Ubuntu-based desktop distribution with:
 - upstream Linux kernel and driver ecosystem;
 - integrated system services and desktop applications;
 - Flatpak / Flathub application distribution;
-- an AI agent with persistent user-controlled memory, sandboxed tools, approval gates, and extensible plugins;
+- an AI control plane for command-based, permissioned control of the full supported laptop and explicitly selected browser profiles, with user-controlled memory, sandboxed tools, approval gates and extensible plugins;
 - Dafny models and proofs for suitable software contracts and state machines.
 
 Wunbuntu does not aim to:
@@ -45,7 +45,8 @@ Wunbuntu does not aim to:
 | Services | Services/specification.md | systemd services, IPC, identity and system coordination |
 | Storage | Storage/specification.md | Block devices, filesystems, encryption and persistence |
 | Network | Network/specification.md | NetworkManager integration, protocol stack and APIs |
-| Security | Security/specification.md | Threat model, access control, sandboxing, updates and AI trust |
+| Security | Security/specification.md | Threat model, access control, sandboxing, updates and AI/browser trust |
+| AI | AI/specification.md | Full-laptop and browser command control, capability catalogue, orchestration, authorization, memory and plugins |
 | UI | UI/specification.md | Plasma/Wayland desktop, shell, UX, accessibility and settings |
 | Apps | Apps/specification.md | Application APIs, packaging, Flathub and Wunbuntu apps |
 | Admin | Admin/specification.md | Configuration, updates, recovery and device administration |
@@ -129,3 +130,4 @@ The current target is a comprehensive Linux desktop alternative, not a binary-co
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.1 | 2026-12-30 | Project maintainer | Added compatibility matrix and installation specification to the catalogue | Proposed |
+| 0.1.2 | 2026-12-31 | Project maintainer | Added the dedicated AI control-plane specification and laptop/browser scope | Proposed |
