@@ -39,11 +39,11 @@ The initial system uses the filesystem and installer tooling supported by the se
 
 ## 5. Design, process and implementation
 
-Use upstream Linux block and filesystem support. The installer and base distribution own partitioning and mount mechanisms unless Wunbuntu-specific UX requires a wrapper. System files, application data, user documents, secrets and AI memory should have distinct directories and access controls.
+Use upstream Linux block and filesystem support. The installer and base distribution own partitioning and mount mechanisms unless Fenestra-specific UX requires a wrapper. System files, application data, user documents, secrets and AI memory should have distinct directories and access controls.
 
-AI memory records must be attributable to a user and memory scope, have a retention policy, and support export and deletion. Deletion must include derived search indexes and cached representations under Wunbuntu's control. Backups must not silently reintroduce deleted memory; the policy for backup expiry and cryptographic erasure must be explicit.
+AI memory records must be attributable to a user and memory scope, have a retention policy, and support export and deletion. Deletion must include derived search indexes and cached representations under Fenestra's control. Backups must not silently reintroduce deleted memory; the policy for backup expiry and cryptographic erasure must be explicit.
 
-Atomic writes, fsync/rename discipline and database transaction guarantees must be specified for any Wunbuntu-owned persistence service.
+Atomic writes, fsync/rename discipline and database transaction guarantees must be specified for any Fenestra-owned persistence service.
 
 ## 6. Dependencies and interfaces
 
@@ -79,8 +79,8 @@ The storage and persistence workflows in WUN-COMP-006, WUN-COMP-018, WUN-COMP-04
 | WUN-STOR-009 | Backup and restore MUST cover user documents and explicitly selected application data, with a documented exclusion and retention policy. | Must | Backup/restore test matrix |
 | WUN-STOR-010 | The product MUST explain the limits of snapshots, backups, full-disk encryption and recovery keys; none may be presented as interchangeable. | Must | User documentation review and recovery tests |
 | WUN-STOR-011 | Storage-full, read-only filesystem, I/O error and interrupted-write conditions MUST produce diagnosable failure states. | Must | Fault-injection tests |
-| WUN-STOR-012 | Wunbuntu-owned metadata services MUST define transaction, atomic-write, durability and migration behaviour before storing irreplaceable user data. | Must | Persistence contract tests |
-| WUN-STOR-013 | Data deletion MUST include Wunbuntu-controlled indexes, caches and derived metadata, and backup restoration policy MUST prevent silent reintroduction where feasible. | Must | Deletion/restore lifecycle tests |
+| WUN-STOR-012 | Fenestra-owned metadata services MUST define transaction, atomic-write, durability and migration behaviour before storing irreplaceable user data. | Must | Persistence contract tests |
+| WUN-STOR-013 | Data deletion MUST include Fenestra-controlled indexes, caches and derived metadata, and backup restoration policy MUST prevent silent reintroduction where feasible. | Must | Deletion/restore lifecycle tests |
 | WUN-STOR-014 | Encryption recovery material MUST be handled separately from the encrypted target and must never be logged or uploaded by default. | Must | Key-handling and log audit |
 | WUN-STOR-015 | The product MUST define the supported encrypted removable-volume formats and their limitations; creating a new encrypted removable volume is an explicit operation and is not advertised unless its workflow is tested. | Must | Encrypted removable-media compatibility tests |
 
