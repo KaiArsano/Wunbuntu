@@ -7,7 +7,7 @@
 | Status | Proposed |
 | Owner | Formal methods and subsystem owners |
 | Approver | Project maintainer |
-| Scope | Dafny models, proofs and traceability to Wunbuntu requirements |
+| Scope | Dafny models, proofs and traceability to Fenestra requirements |
 | Updated | 2026-12-30 |
 
 ## 1. Purpose
@@ -16,7 +16,7 @@ Formalize system properties that can be stated as mathematical contracts and pro
 
 ## 2. Scope
 
-Dafny is an assurance tool for selected Wunbuntu-owned logic. It is not a replacement for the Linux kernel, C/C++ toolchain, hardware testing or full-system validation. The first targets are finite-state policies, request/approval workflows, capability authorization, data lifecycle rules, update state machines and bounded resource/accounting models.
+Dafny is an assurance tool for selected Fenestra-owned logic. It is not a replacement for the Linux kernel, C/C++ toolchain, hardware testing or full-system validation. The first targets are finite-state policies, request/approval workflows, capability authorization, data lifecycle rules, update state machines and bounded resource/accounting models.
 
 ## 3. Definitions
 
@@ -56,7 +56,7 @@ Dafny proofs do not establish correctness of physical devices, Linux kernel inte
 
 ### 5.3 Relation to Rust and C/C++
 
-Wunbuntu-owned runtime code is written primarily in Rust and C/C++. Dafny models will specify and verify selected contracts. Since the current Dafny workflow does not provide direct Rust code generation, the project must not claim that Dafny proofs automatically verify or generate Rust. Each verified model must be linked to code through a reviewed contract mapping, tests and, where justified, refinement evidence.
+Fenestra-owned runtime code is written primarily in Rust and C/C++. Dafny models will specify and verify selected contracts. Since the current Dafny workflow does not provide direct Rust code generation, the project must not claim that Dafny proofs automatically verify or generate Rust. Each verified model must be linked to code through a reviewed contract mapping, tests and, where justified, refinement evidence.
 
 ## 6. Dependencies and interfaces
 
@@ -99,7 +99,7 @@ Formal work is selected from stable requirements in the [capability matrix](../C
 | ID | Requirement | Priority | Verification evidence |
 |---|---|---|---|
 | WUN-FORMAL-007 | Each formalization MUST identify the exact subsystem and capability requirement IDs it supports. | Must | Proof-to-requirement map |
-| WUN-FORMAL-008 | Formal verification effort MUST prioritize Wunbuntu-owned security-critical policies and MUST NOT claim to prove inherited Linux/KDE subsystems without a separate verified refinement scope. | Must | Formal-methods review |
+| WUN-FORMAL-008 | Formal verification effort MUST prioritize Fenestra-owned security-critical policies and MUST NOT claim to prove inherited Linux/KDE subsystems without a separate verified refinement scope. | Must | Formal-methods review |
 | WUN-FORMAL-009 | A model-to-code mapping MUST identify implementation files, API boundaries, assumptions and tests; the mapping must be reviewed independently. | Must | Refinement/traceability review |
 
 ## 12. Change history
