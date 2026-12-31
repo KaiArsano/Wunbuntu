@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-SEC-001 |
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Status | Proposed; mandatory baseline |
 | Owner | Security authority / project maintainer |
 | Approver | Project maintainer |
@@ -143,3 +143,4 @@ The project must not claim that AppArmor alone is a complete application sandbox
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial security and AI trust baseline | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added boot/device integrity, TPM, firewall, credential and vulnerability-response requirements | Proposed |
 | 0.1.2 | 2026-12-31 | Project maintainer | Added browser-profile isolation, secret handling, web-content trust and external-action approval requirements | Proposed |
+| 0.1.3 | 2026-12-31 | Project maintainer | Added FCL parser/type-checking and shell-separation security requirements | Proposed |
