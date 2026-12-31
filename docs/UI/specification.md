@@ -16,7 +16,7 @@ Create a coherent desktop that feels familiar to Windows users while remaining a
 
 ## 2. Scope
 
-The initial desktop is based on KDE Plasma 6 on Wayland, distributed through the selected Kubuntu LTS package baseline. Wunbuntu's work is configuration, original theme/assets, shell layout, selected first-party utilities and integration. It is not a replacement compositor or a wholesale fork of Plasma.
+The initial desktop is based on KDE Plasma 6 on Wayland, distributed through the selected Kubuntu LTS package baseline. Fenestra's work is configuration, original theme/assets, shell layout, selected first-party utilities and integration. It is not a replacement compositor or a wholesale fork of Plasma.
 
 ## 3. Definitions
 
@@ -26,7 +26,7 @@ The initial desktop is based on KDE Plasma 6 on Wayland, distributed through the
 | Compositor | Component that manages windows and display composition |
 | Wayland | Display protocol used by the desktop session |
 | Portal | User-mediated interface for selected host resources |
-| AI command | A typed, schema-validated request to an explicitly registered Wunbuntu OS capability |
+| AI command | A typed, schema-validated request to an explicitly registered Fenestra OS capability |
 | Command catalogue | The versioned set of OS and browser capability commands that the AI is permitted to request |
 | Browser command | A typed request to a user-authorized browser capability, including semantic page interaction through supported browser interfaces |
 
@@ -37,7 +37,7 @@ The initial desktop is based on KDE Plasma 6 on Wayland, distributed through the
 | WUN-UI-001 | The default desktop MUST provide a discoverable application launcher and taskbar/panel. | Must | UX acceptance tests |
 | WUN-UI-002 | The desktop MUST support movable/resizable windows, keyboard navigation and common window snapping workflows. | Must | Interaction tests |
 | WUN-UI-003 | Settings MUST expose network, display, audio, devices, accessibility, accounts, applications, updates and privacy controls. | Must | Settings coverage review |
-| WUN-UI-004 | Wunbuntu branding, icons, artwork and visual assets MUST be original or appropriately licensed. | Must | Asset provenance audit |
+| WUN-UI-004 | Fenestra branding, icons, artwork and visual assets MUST be original or appropriately licensed. | Must | Asset provenance audit |
 | WUN-UI-005 | Core workflows MUST be usable without the AI assistant or network access. | Must | Offline usability test |
 | WUN-UI-006 | Accessibility MUST include keyboard operation, screen reader compatibility, scaling, contrast and reduced-motion support. | Must | Accessibility audit |
 | WUN-UI-007 | Login and desktop startup MUST remain usable when optional AI components fail. | Must | Failure isolation test |
@@ -48,17 +48,17 @@ Use Plasma/KWin/Wayland and the Qt/KDE ecosystem. Prefer Qt Quick and Kirigami f
 
 The visual direction may include a bottom panel, app launcher, pinned applications, notification area, quick settings, window snapping, desktop search, file manager and a unified settings application. These are functional inspirations, not permission to copy proprietary Windows assets or reproduce exact proprietary artwork.
 
-The shell should expose an unobtrusive AI entry point, status and approval dialog. AI controls must be visually distinguishable from normal system prompts. Approval dialogs show exact requested action, target, scope and potential effect.
+The shell should expose an unobtrusive AI entry point, status and approval dialog. AI controls must be visually distinguishable from normal system prompts. The interface must let users inspect the FCL plan, command arguments and results without requiring them to learn FCL to use natural-language assistance. Approval dialogs show exact requested action, target, scope and potential effect.
 
 ### AI command-control surface
 
-Wunbuntu MUST provide a text-first AI command interface through which a user can request operations across the full supported capability surface of the laptop and explicitly selected browser profiles. Users may express a request in ordinary language or use documented command syntax; the AI translates the request into typed, schema-validated commands from the versioned command catalogue. The command interface is the AI's control path; the command catalogue and adapters determine which operations are actually supported.
+Fenestra MUST provide a text-first AI command interface through which a user can request operations across the full supported capability surface of the laptop and explicitly selected browser profiles. Users may express a request in ordinary language; the AI translates it into a compact Fenestra Command Language (FCL) sequence. Advanced users may also enter FCL directly. The FCL parser produces typed, schema-validated commands from the versioned catalogue. The command interface is the AI's control path; the command catalogue and adapters determine which operations are actually supported.
 
 The AI's control path into the laptop MUST be command-based and MUST use only registered capability interfaces. The AI MUST NOT control the desktop through simulated mouse or keyboard events, screen-scraping loops, arbitrary desktop GUI automation, or unrestricted shell commands. Browser interaction is a separate, first-class command domain: the browser adapter MAY use typed browser APIs and semantic DOM/accessibility actions on explicitly authorized profiles, but MUST NOT use raw desktop input simulation or an unrestricted generic GUI-automation process. The command interface may present previews, approval prompts, progress and results, but those visual elements do not grant the AI a separate desktop-control path.
 
-"Control the entire laptop" means that the command catalogue should cover every supported Wunbuntu OS, desktop, hardware, peripheral and service capability for which a reviewed and authorized operation is exposed, including settings, windows, files, users and sessions, applications, processes, devices, networking, storage, power, services, updates, recovery and diagnostics. "Control the whole browser" means full command coverage of explicitly selected supported browser profiles, including tabs, windows, navigation, page reading, semantic page interaction, forms and web applications, bookmarks, history, downloads/uploads, settings, extensions, site permissions and profile/session management. Neither phrase means unrestricted root access, access to another OS user's profile, exposure of raw credentials or session secrets, bypass of OS or website security, or authority to perform unsupported operations. A capability without an approved command interface is not controllable by the AI.
+"Control the entire laptop" means that the command catalogue should cover every supported Fenestra OS, desktop, hardware, peripheral and service capability for which a reviewed and authorized operation is exposed, including settings, windows, files, users and sessions, applications, processes, devices, networking, storage, power, services, updates, recovery and diagnostics. "Control the whole browser" means full command coverage of explicitly selected supported browser profiles, including tabs, windows, navigation, page reading, semantic page interaction, forms and web applications, bookmarks, history, downloads/uploads, settings, extensions, site permissions and profile/session management. Neither phrase means unrestricted root access, access to another OS user's profile, exposure of raw credentials or session secrets, bypass of OS or website security, or authority to perform unsupported operations. A capability without an approved command interface is not controllable by the AI.
 
-Commands must be validated and authorized by trusted Wunbuntu services independently of model output. The interface must show the exact operation, target resources, browser origin where applicable, requested scope and material effects before a consequential action. Routine read-only or reversible operations may run under a bounded user-configured grant. Privileged, destructive, security-sensitive, persistent configuration, installation, external communication, form submission, upload, publication, deletion of remote data, extension/site-permission changes and other consequential actions require fresh, explicit approval through the appropriate OS or browser authorization flow. Approval applies only to the exact command, arguments, target and bounded scope shown; it cannot be widened or reused by the AI. Browser passwords, cookies, tokens and other authentication secrets remain in the browser's protected stores and are not disclosed to the model.
+Commands must be validated and authorized by trusted Fenestra services independently of model output. The interface must show the exact operation, target resources, browser origin where applicable, requested scope and material effects before a consequential action. Routine read-only or reversible operations may run under a bounded user-configured grant. Privileged, destructive, security-sensitive, persistent configuration, installation, external communication, form submission, upload, publication, deletion of remote data, extension/site-permission changes and other consequential actions require fresh, explicit approval through the appropriate OS or browser authorization flow. Approval applies only to the exact command, arguments, target and bounded scope shown; it cannot be widened or reused by the AI. Browser passwords, cookies, tokens and other authentication secrets remain in the browser's protected stores and are not disclosed to the model.
 
 The command surface must show command status and results, distinguish proposed, awaiting approval, running, completed, denied, cancelled and failed states, and explain failures without claiming that an operation succeeded when it did not. The user must be able to see and revoke active laptop, browser-profile and site/origin grants. Where supported, the interface should provide a cancellation path and identify available recovery or rollback options.
 
@@ -72,15 +72,19 @@ A browser adapter may use a supported extension API, native-messaging host, brow
 
 The maintainer reports that code for laptop/browser control is already available. The implementation plan must inventory and assess that code before selecting a replacement or claiming it is integrated. Its provenance, licence, supported operations, browser/profile isolation, privilege boundaries, secret handling and test evidence must be reviewed.
 
+### Human shell and FCL separation
+
+The human-facing terminal remains a conventional Unix-like environment using the selected shell and standard command-line tools. FCL is not sent to the shell, and ordinary shell input is not silently reinterpreted as FCL. The AI's OS/browser actions are parsed as FCL and dispatched only through the capability catalogue, policy broker and domain adapters. Users may inspect proposed FCL plans and run them under the same authorization rules.
+
 ## 6. Dependencies and interfaces
 
-KDE Plasma, KWin, Wayland, Qt 6, KDE Frameworks, Kirigami, display manager, xdg-desktop-portal, PipeWire, NetworkManager, accessibility services and Wunbuntu service APIs.
+KDE Plasma, KWin, Wayland, Qt 6, KDE Frameworks, Kirigami, display manager, xdg-desktop-portal, PipeWire, NetworkManager, accessibility services and Fenestra service APIs.
 
 ## 7. Exceptions and open questions
 
 | ID | Question | Impact | Owner | Resolution gate |
 |---|---|---|---|---|
-| WUN-UI-OQ-001 | Which Plasma components are configured versus replaced by Wunbuntu components? | Maintenance | UI | Interactive prototype |
+| WUN-UI-OQ-001 | Which Plasma components are configured versus replaced by Fenestra components? | Maintenance | UI | Interactive prototype |
 | WUN-UI-OQ-002 | Which first-party file manager and settings capabilities are custom? | Scope | UI/Apps | Product review |
 | WUN-UI-OQ-003 | What low-end hardware performance targets are required? | Visual effects | QA | Hardware profile |
 | WUN-UI-OQ-004 | Which maintainer-provided laptop/browser-control code is available, and what audit evidence is required before reuse? | AI integration and security | AI/Security | Code inventory and security review |
@@ -114,13 +118,15 @@ The UI must implement the user workflows identified by WUN-COMP-011 through WUN-
 | WUN-UI-012 | Notifications, quiet mode, history and clipboard history MUST expose controls for clearing, disabling and limiting sensitive content where supported. | Must/Should | Notification and clipboard privacy tests |
 | WUN-UI-013 | Settings MUST provide a coherent entry point for display, audio, input, network, Bluetooth, power, accounts, applications, updates, privacy and accessibility. | Must | Settings-to-capability trace audit |
 | WUN-UI-014 | Accessibility MUST be tested across installer, login, shell, settings and first-party apps for keyboard-only use, screen reader, scaling, contrast, reduced motion and touch/on-screen keyboard where applicable. | Must | Accessibility audit with supported stack matrix |
-| WUN-UI-015 | Wunbuntu-owned visual assets MUST be original or properly licensed and MUST NOT reproduce Windows branding or protected assets. | Must | Asset provenance and licence audit |
+| WUN-UI-015 | Fenestra-owned visual assets MUST be original or properly licensed and MUST NOT reproduce Windows branding or protected assets. | Must | Asset provenance and licence audit |
 | WUN-UI-016 | The desktop MUST remain usable when AI, network, widgets or other optional shell integrations fail. | Must | Fault-injection and offline usability tests |
-| WUN-UI-017 | The UI MUST provide a text-first command interface through which users can request AI operations across every supported OS capability that has an approved command interface. | Must | UX tests and command-to-capability trace |
-| WUN-UI-018 | AI-initiated laptop control MUST occur only through typed, schema-validated commands in the versioned capability catalogue; the AI MUST NOT use simulated desktop input, screen-scraping loops, arbitrary desktop GUI automation or unrestricted shell commands. The separately scoped browser adapter MAY use semantic browser-native actions on explicitly authorized profiles. | Must | Interface audit, browser adapter audit, sandbox tests and negative tests |
-| WUN-UI-019 | The command catalogue MUST cover all supported Wunbuntu laptop, OS, desktop, hardware/peripheral and browser capabilities for which reviewed operations are exposed, while denying unsupported, unregistered or policy-prohibited operations. | Must | Laptop/browser capability coverage and authorization tests |
+| WUN-UI-017 | The UI MUST support natural-language task requests and direct FCL entry, with both paths normalized to the same typed command plan. | Must | UX, parser and plan-equivalence tests |
+| WUN-UI-018 | AI-initiated OS and browser control MUST use FCL commands parsed into typed, schema-validated operations; the AI MUST NOT use simulated desktop input, unrestricted GUI automation, shell escape or arbitrary shell commands. | Must | FCL parser, interface, sandbox and negative tests |
+| WUN-UI-019 | The command catalogue MUST cover all supported Fenestra laptop, OS, desktop, hardware/peripheral and browser capabilities for which reviewed operations are exposed, while denying unsupported, unregistered or policy-prohibited operations. | Must | Laptop/browser capability coverage and authorization tests |
 | WUN-UI-020 | Before consequential or privileged laptop or browser operations, the UI MUST show the exact command, arguments, target, browser origin where applicable, scope and material effects and obtain fresh explicit authorization through the appropriate OS or browser authorization flow. | Must | Approval, expiry, replay and scope-binding tests |
 | WUN-UI-021 | The command UI MUST expose command status, results, denials, failures and available cancellation or recovery paths without misrepresenting execution outcomes. | Must | State-transition, fault-injection and usability tests |
+| WUN-UI-029 | The UI MUST keep the human Unix-like shell and AI-facing FCL as separate interfaces with clearly defined ownership and execution boundaries. | Must | Shell/FCL isolation and UX tests |
+| WUN-UI-030 | The AI MUST expose compact FCL plans and typed command results, using short-lived object references and incremental observations to avoid unnecessary context transfer. | Should | Token, context-size and task-success benchmarks |
 | WUN-UI-022 | The laptop command domain MUST cover all supported OS, desktop, hardware, peripheral, power and service capabilities exposed through reviewed interfaces. | Must | Device/domain matrix and command-to-capability trace |
 | WUN-UI-023 | The browser command domain MUST provide full supported control of explicitly authorized browser profiles, including tabs, windows, navigation, semantic page interaction, forms, web apps, bookmarks, history, downloads/uploads, settings, extensions and site permissions. | Must | Browser/profile feature matrix and integration suite |
 | WUN-UI-024 | Browser page actions MUST use typed browser interfaces and semantic DOM/accessibility controls, not raw desktop input simulation or unrestricted screen scraping. | Must | Browser adapter and adversarial tests |
