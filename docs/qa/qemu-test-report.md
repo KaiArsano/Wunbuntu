@@ -1,13 +1,13 @@
 # Fenestra QEMU/UEFI acceptance report
 
-Image: `fenestra-core-0.1.0-amd64.img`  
+Image: `tested.img` (sha256 `a6dd6b9da866f345bd7015ddbf4266b6a5cdc15e6bca980cb66826942c47ebf4`)  
 Environment: OVMF (UEFI) 4M, QEMU TCG (no KVM), 2 vCPU, 2048 MB  
-Boot to login: 52s  
+Boot to login: 58s  
 Result: **57 passed, 0 failed** of 57 checks
 
 | Check | Requirement | Result | Observed |
 |---|---|---|---|
-| `boot.uefi_to_login` | WUN-QA-002 | PASS | `OVMF -> shim -> signed GRUB -> initramfs -> systemd -> serial login in 52s (software emulation)` |
+| `boot.uefi_to_login` | WUN-QA-002 | PASS | `OVMF -> shim -> signed GRUB -> initramfs -> systemd -> serial login in 58s (software emulation)` |
 | `identity.os_release` | WUN-KERNEL-001 | PASS | `7.0.0-56-generic` |
 | `identity.user` | WUN-RUNTIME-006 | PASS | `fenestra:1000:/home/fenestra` |
 | `services.core_active` | WUN-SVC-001 | PASS | `active` |
@@ -18,7 +18,7 @@ Result: **57 passed, 0 failed** of 57 checks
 | `network.dhcp_lease` | WUN-NET-001 | PASS | `1` |
 | `fcl.system_status` | WUN-AI-003 | PASS | `}` |
 | `fcl.system_info` | WUN-AI-003 | PASS | `}` |
-| `fcl.process_list` | WUN-AI-003 | PASS | `      "name": "kworke…` |
+| `fcl.process_list` | WUN-AI-003 | PASS | `      "name": "kworker/0:1-e…` |
 | `fcl.device_list` | WUN-AI-003 | PASS | `}` |
 | `fcl.storage_list` | WUN-AI-003 | PASS | `}` |
 | `fcl.power_status` | WUN-AI-003 | PASS | `}` |

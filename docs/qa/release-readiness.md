@@ -5,7 +5,7 @@
 | Document ID | WUN-QA-READY-001 |
 | Version | 0.1.0 |
 | Status | Engineering milestone report — **not a release sign-off** |
-| Date | 2026-12-31 |
+| Date | 2027-01-01 |
 | Scope | Core image 0.1.0 (`fenestra-core-0.1.0-amd64.img`): console profile, FCL control plane, web desktop |
 | Governing requirement | WUN-QA-015 (release readiness report), WUN-QA-013 (emulator evidence reported separately) |
 
@@ -22,8 +22,8 @@ Maintainer release sign-off is **not** requested and **not** granted by this doc
 
 | Evidence | Result | Artefact |
 |---|---|---|
-| QEMU/UEFI acceptance suite | **56 passed, 0 failed** of 56 checks; boot to login 45 s (OVMF, TCG, 2 vCPU, 2048 MB) | [qemu-test-report.md](qemu-test-report.md), `build/out/qemu-test-report.json` |
-| Web desktop browser suite | not run in this build | — |
+| QEMU/UEFI acceptance suite | **57 passed, 0 failed** of 57 checks; boot to login 58 s (OVMF, TCG, 2 vCPU, 2048 MB) | [qemu-test-report.md](qemu-test-report.md), `build/out/qemu-test-report.json` |
+| Web desktop browser suite | **23 passed, 0 failed** of 23 checks (headless Chromium against the image) | [desktop-gui-report.md](desktop-gui-report.md), `build/out/gui/*.png` |
 | Rust unit tests | 68 passed across 7 crates (`cargo test --workspace`) | CI log |
 | Static checks | `cargo fmt --check` and `cargo clippy --workspace --all-targets -- -D warnings` clean | CI log |
 | Dafny proofs | 37 verification obligations verified (ApprovalStateMachine 16, CapabilityPolicy 6, MemoryLifecycle 15) with Dafny 4.10.0 / Z3 4.12.1 | [formal/README.md](../formal/README.md) |
@@ -32,7 +32,7 @@ Maintainer release sign-off is **not** requested and **not** granted by this doc
 
 ## 3. What this milestone demonstrates
 
-1. **Boot chain.** A rootless-built x86-64 UEFI disk image boots through OVMF, the Ubuntu-signed shim and GRUB, a hand-built initramfs and systemd to a PAM console login, with no failed units, in 45 s under software emulation.
+1. **Boot chain.** A rootless-built x86-64 UEFI disk image boots through OVMF, the Ubuntu-signed shim and GRUB, a hand-built initramfs and systemd to a PAM console login, with no failed units, in 58 s under software emulation.
 2. **A working AI control plane.** 111 typed FCL commands across 16 domains are parsed, canonicalised, policy-checked and dispatched by an unprivileged per-user broker. Risk tiers R0–R3, scope grants, single-use digest-bound approvals, `@ref` handles, home-scoped file access, a stop control, argument-free audit and user-controlled memory are implemented in Rust and exercised end-to-end inside the VM.
 3. **A narrow privileged boundary.** The only root path is a 300-line setuid C helper with a fixed operation set, group-gated (`fenestra-privileged`), reached only after grant and exact-action approval. Destructive capabilities (`storage:format`, `power:control`, `browser:read`) are opt-in and denied by default.
 4. **Formal models.** The approval state machine, capability policy and memory lifecycle are modelled in Dafny and verified; the models' relation to the implementation is documented and bounded in [formal/README.md](../formal/README.md) and ADR-0003.
@@ -176,7 +176,9 @@ States: **Not started** – no implementation; **In progress** – some implemen
 | RD-001 | NetworkManager must be reachable from the broker's service context; the unit now orders after `dbus.service`. | `network status` previously fell back to a kernel view | Fixed; verify `fcl.network_status` |
 | RD-002 | Rootless extraction skips maintainer scripts, so `sudo`, `awk`, `pager`, `editor` and other `update-alternatives` links were missing. | No human sudo on earlier images | Fixed; `replay_alternatives()` in `image/build_image.py` |
 | RD-003 | The setuid helper was `root:root` `4750`, so the unprivileged broker could not execute it and every privileged operation failed as "unsupported". | No power or storage operation could run | Fixed; ownership `root:fenestra-privileged`; see `security.helper_mode` |
-| RD-004 | Web desktop components (terminal, task manager, explorer, notepad, AI panel) have no automated browser test. | Unknown GUI quality | Open |
+| RD-006 | `/lib` was a real directory instead of the merged-usr symlink, so kernel modules could not load and the EFI partition never mounted. | Module loading, EFI System Partition mount | Fixed; `ensure_merged_usr()`; see `kernel.modules_loadable_esp_mounted` |
+| RD-007 | `/api/catalogue` panicked (serde cannot serialize `ArgType::Enum`), and the desktop read `/api/proxy` responses without unwrapping `{ok, result}`, so grants, memory and the stopped state were never shown. | Desktop permissions/memory views, command search, stop/resume | Fixed; see `desktop-gui-report.md` |
+| RD-004 | The desktop's original mock-up (simulated boot/lock/PIN, invented apps and data) was replaced by broker-backed views; visual polish and accessibility audits (WUN-COMP-031/032) are still open. | Accessibility, polish | Open |
 | RD-005 | Suite runs under TCG; a full run takes 15–25 minutes and reboot/shutdown checks depend on `power:control` being granted in the test. | CI duration | Accepted |
 
 ## 7. Deferred SHOULD items (WUN-QA-011)

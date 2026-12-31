@@ -81,10 +81,16 @@ export default function App(){
  const openFcl=(cmd:string)=>open('terminal',{tab:'FCL Console',cmd})
  const openAi=(tab:string)=>open('ai',{tab})
  const power=async(action:'suspend'|'reboot'|'shutdown')=>{setFlyout(null);setPowerMenu(false)
-  const r:any=await api.execute(`power ${action}`,true,false).catch((e:any)=>({ok:false,errors:e.message}));const res=r.execution?.results?.[0]
+  // Show the in-progress state immediately: a reboot can stop the desktop
+  // server before its response reaches the browser. If the broker refuses,
+  // the overlay is replaced by the broker's own words.
+  setPowerPending(action)
+  let r:any
+  try{r=await api.execute(`power ${action}`,true,false)}catch(e:any){r={ok:false,errors:e.message}}
+  const res=r.execution?.results?.[0]
   log(`Power: ${action}`,res?.state==='completed'?'Requested':(res?.error||r.errors||'Denied'))
-  if(res?.state==='completed'){setPowerPending(action);toast('Power',res.summary||`${action} requested`)}
-  else toast('Power',`${res?.error||r.errors||'The broker denied this action'}. Grant it with “fcl grant power:control” in the terminal if you want it allowed.`)}
+  if(res?.state==='completed')toast('Power',res.summary||`${action} requested`)
+  else{setPowerPending(null);toast('Power',`${res?.error||r.errors||'The broker denied this action'}. Grant it with “fcl grant power:control” in the terminal if you want it allowed.`)}}
  const newFolder=async()=>{const name=window.prompt('New folder name','New folder');if(!name||!/^[\w .-]+$/.test(name)){if(name)toast('Desktop','Folder names may use letters, digits, spaces, dots and dashes only.');return}
   const r:any=await api.execute(`file mkdir ~/Desktop/${name}`,true,false).catch((e:any)=>({ok:false,errors:e.message}));const res=r.execution?.results?.[0]
   log(`New folder ${name}`,res?.state==='completed'?'Created':(res?.error||r.errors||'Denied'));toast('Desktop',res?.state==='completed'?res.summary:(res?.error||r.errors||'The broker denied this action'))}

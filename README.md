@@ -66,4 +66,4 @@ See [docs/README.md](docs/README.md) for the specification catalogue, architectu
 
 ## License
 
-The repository currently contains an Apache-2.0 license. This license applies to Fenestra-authored repository content only where legally applicable. Third-party components retain their own licences and notices.
+The repository contains an Apache-2.0 license. This license applies to Fenestra-authored repository content only where legally applicable. Third-party components retain their own licences and notices; see [THIRD_PARTY.md](THIRD_PARTY.md) and the image SBOM.
