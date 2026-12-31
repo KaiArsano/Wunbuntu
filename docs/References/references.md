@@ -1,4 +1,4 @@
-# Wunbuntu Technical References
+# Fenestra Technical References
 
 | Field | Value |
 |---|---|
@@ -59,7 +59,7 @@ These documents are product and platform references, not permission to copy prop
 
 ## Spec framework
 
-The specification structure is adapted to Wunbuntu from the project's own software specification framework:
+The specification structure is adapted to Fenestra from the project's own software specification framework:
 https://github.com/uzairjaved-prog/Spec/tree/main/docs/software-specification
 
 The project template is adapted from:
@@ -70,7 +70,7 @@ https://github.com/uzairjaved-prog/Spec/blob/main/templates/specification-templa
 - Prefer official documentation and release notes over third-party summaries.
 - Record the exact release/version used to make implementation decisions.
 - Revalidate package versions, support windows and security guidance before each release.
-- A documentation URL is not proof that Wunbuntu has implemented or verified a feature.
+- A documentation URL is not proof that Fenestra has implemented or verified a feature.
 
 
 ## Platform capability and implementation references
@@ -112,7 +112,7 @@ These are primary implementation references for the selected KDE Plasma / Waylan
 ## Reference applicability and maintenance
 
 - Windows documentation is used to identify comparison domains and user workflows. It does not authorize copying Windows code, proprietary assets, branding, undocumented interfaces or protected text.
-- KDE/Plasma, Ubuntu, Linux, Flatpak, systemd, NetworkManager and other upstream documentation is used to select and integrate supported components. Wunbuntu must record the exact version actually used in each release manifest.
+- KDE/Plasma, Ubuntu, Linux, Flatpak, systemd, NetworkManager and other upstream documentation is used to select and integrate supported components. Fenestra must record the exact version actually used in each release manifest.
 - Some references describe optional or conditional technologies. Their presence here does not mean the feature is part of the first release.
 - The selected Kubuntu/Ubuntu LTS release and exact package snapshot govern compatibility. Revalidate links, versions, security guidance, licence terms and support dates at each release.
 - A reference link is not implementation evidence. Every shipped capability requires traceable tests, inspection or other acceptance evidence as defined in the capability matrix and QA specification.
