@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-ARCH-001 |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Status | Proposed |
 | Owner | Project maintainer / architecture authority |
 | Approver | Project maintainer |
@@ -57,7 +57,7 @@ The product is not a new kernel, a Windows binary-compatible operating system, o
 
 ### 5.2 AI control plane
 
-The AI agent is an ordinary unprivileged user-space service. Its tools are capability-scoped operations, not raw host access. A separate broker validates caller identity, operation type, target resources, policy, approval expiry, and replay protection. Privileged operations are executed by a small trusted helper using Polkit or a narrowly scoped system service. The model itself never decides that user approval has occurred.
+The AI agent is an ordinary unprivileged user-space service. Its tools are capability-scoped, typed operations, not raw host access. The command plane has separate OS/desktop/device adapters and a browser-control adapter for explicitly selected browser profiles. The browser adapter uses supported browser interfaces and semantic page controls; it does not expose raw credentials, profile secrets or unrestricted desktop input automation to the model. A separate broker validates caller identity, capability, operation type, target resources, user/profile/origin scope, policy, approval expiry and replay protection. Privileged operations are executed by a small trusted helper using Polkit or a narrowly scoped system service. The model itself never decides that user approval has occurred. The full domain contract is specified in [AI Control Plane](../AI/specification.md).
 
 ### 5.3 Trust zones
 
@@ -88,6 +88,7 @@ Primary dependencies: Ubuntu/Kubuntu base, Linux kernel, systemd, KDE Plasma/KWi
 | WUN-ARCH-OQ-001 | Which exact Ubuntu package snapshot is frozen for the first image? | Reproducibility and support | Build | Build prototype |
 | WUN-ARCH-OQ-002 | Which open-source agent framework meets sandbox and HITL requirements? | AI architecture | AI subsystem | Threat-model review |
 | WUN-ARCH-OQ-003 | Which components require Wunbuntu forks instead of configuration/plugins? | Maintenance burden | Architecture | Integration spike |
+| WUN-ARCH-OQ-004 | Which maintainer-provided laptop/browser-control code and browser interfaces satisfy the AI command-plane contract? | AI integration and security | Architecture/AI | Code audit and browser integration prototype |
 
 ## 8. Verification and acceptance
 
@@ -97,6 +98,7 @@ Architecture acceptance requires: reviewed component diagram; privilege and trus
 
 - [Build](../Build/specification.md)
 - [Security](../Security/specification.md)
+- [AI control plane](../AI/specification.md)
 - [Services](../Services/specification.md)
 - [UI](../UI/specification.md)
 - [Formal verification](../Formal-Verification/specification.md)
@@ -124,3 +126,4 @@ The platform's goal is a comprehensive alternative at the user-workflow level. I
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-30 | Project maintainer | Initial architecture baseline | Proposed |
 | 0.1.1 | 2026-12-30 | Project maintainer | Added product capability traceability and compatibility boundary | Proposed |
+| 0.1.2 | 2026-12-31 | Project maintainer | Added explicit full-laptop and selected-browser AI adapter boundaries | Proposed |
