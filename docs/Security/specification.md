@@ -12,11 +12,11 @@
 
 ## 1. Purpose
 
-Define the minimum security and privacy properties of Wunbuntu. Security is a platform responsibility and cannot be delegated to optional third-party antivirus software.
+Define the minimum security and privacy properties of Fenestra. Security is a platform responsibility and cannot be delegated to optional third-party antivirus software.
 
 ## 2. Scope
 
-This specification applies to the complete OS and all Wunbuntu-owned components. Third-party endpoint protection may be supported as an additional layer, but it cannot replace kernel and user-space access control, timely security updates, secure boot policy, application isolation, authentication, privilege separation, backup/recovery or incident handling.
+This specification applies to the complete OS and all Fenestra-owned components. Third-party endpoint protection may be supported as an additional layer, but it cannot replace kernel and user-space access control, timely security updates, secure boot policy, application isolation, authentication, privilege separation, backup/recovery or incident handling.
 
 ## 3. Definitions
 
@@ -34,7 +34,7 @@ This specification applies to the complete OS and all Wunbuntu-owned components.
 |---|---|---|---|
 | WUN-SEC-001 | The product MUST maintain platform security controls irrespective of any third-party antivirus installation. | Must | Security architecture review |
 | WUN-SEC-002 | The base MUST receive security updates through a defined, supported update process. | Must | Update and rollback tests |
-| WUN-SEC-003 | Supported AppArmor policy MUST be enabled and enforced for applicable Wunbuntu services. | Must | Profile and enforcement audit |
+| WUN-SEC-003 | Supported AppArmor policy MUST be enabled and enforced for applicable Fenestra services. | Must | Profile and enforcement audit |
 | WUN-SEC-004 | Application sandboxing MUST use Flatpak isolation and desktop portals where applicable. | Must | Permission audit and sandbox tests |
 | WUN-SEC-005 | Privileged operations MUST require explicit user approval and an OS authorization step. | Must | Approval state-machine tests |
 | WUN-SEC-006 | AI agent processes MUST run without root privileges and MUST NOT receive ambient administrator credentials. | Must | Process and credential audit |
@@ -50,7 +50,11 @@ This specification applies to the complete OS and all Wunbuntu-owned components.
 
 Retain supported Ubuntu security updates, kernel security mechanisms, user/group permissions, AppArmor, firewall configuration, Secure Boot support where the platform permits it, secure package provenance and least-privilege system services. Use Flatpak sandbox permissions and portals rather than granting broad host access. Third-party antivirus is optional supplementary protection only.
 
-### 5.2 AI tool execution
+### 5.2 FCL parsing and AI tool execution
+
+FCL is untrusted input until parsed, type-checked and authorized. The parser accepts only the fixed grammar and registered command IDs; no shell evaluation, dynamic command loading, arbitrary script expression or implicit command interpolation is permitted. Quoted strings are data and MUST never be re-parsed as commands. The policy broker validates the resulting typed operation independently of the model and parser. Model-generated syntax, direct user-entered FCL and plugin-suggested commands all pass through the same checks.
+
+### 5.2.1 AI tool execution
 
 The AI agent is an unprivileged process. Its default terminal mode is read-only or limited to a reviewed allowlist of non-destructive operations. Any write, installation, network transfer, file modification, system configuration change or process-control action requires a clear preview and explicit user consent according to risk. Privileged operations additionally require the operating system's authorization interface.
 
@@ -91,7 +95,7 @@ Ubuntu security updates, Linux kernel security features, AppArmor, Polkit, syste
 
 ## 8. Verification and acceptance
 
-Security acceptance requires a threat model; privilege and data-flow diagrams; enforced profiles for Wunbuntu services; application sandbox tests; denial of unauthorized privileged actions; tests proving an agent cannot execute privileged actions without fresh user approval; plugin revocation tests; memory export/deletion tests; secret-redaction checks; and a defined update/recovery path. Antivirus installation is not an acceptance criterion.
+Security acceptance requires a threat model; privilege and data-flow diagrams; enforced profiles for Fenestra services; application sandbox tests; denial of unauthorized privileged actions; tests proving an agent cannot execute privileged actions without fresh user approval; plugin revocation tests; memory export/deletion tests; secret-redaction checks; and a defined update/recovery path. Antivirus installation is not an acceptance criterion.
 
 ## 9. Related documents
 
