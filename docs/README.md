@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | WUN-DOC-000 |
-| Version | 0.1.3 |
-| Status | Proposed baseline |
+| Version | 0.1.4 |
+| Status | Proposed baseline; implementation evidence tracked under QA |
 | Owner | Project maintainer |
 | Created | 2026-12-30 |
 | Scope | Fenestra product and engineering specifications |
@@ -126,6 +126,18 @@ The current target is a comprehensive Linux desktop alternative, not a binary-co
 - [Roadmap](Roadmap/phase-plan.md)
 - [References](References/references.md)
 
+## 9.1 Implementation evidence (QA reports)
+
+Specifications remain proposals; the documents below record what has actually
+been built and tested. Each report states its environment and limits.
+
+| Report | Content |
+|---|---|
+| QA/qemu-test-report.md | QEMU/UEFI acceptance suite: boot, services, control plane, file lifecycle, approvals, denials, audit, reboot and shutdown |
+| QA/desktop-gui-report.md | Web desktop driven through a headless browser against the running image |
+| QA/release-readiness.md | Capability-by-capability state, evidence links, known limitations, open defects and deferrals (WUN-QA-015) |
+| Build/implementation-notes.md | Toolchain pins, package inputs and the maintainer-script behaviour the rootless build replicates |
+
 
 ## 10. Change history
 
@@ -134,3 +146,4 @@ The current target is a comprehensive Linux desktop alternative, not a binary-co
 | 0.1.1 | 2026-12-30 | Project maintainer | Added compatibility matrix and installation specification to the catalogue | Proposed |
 | 0.1.2 | 2026-12-31 | Project maintainer | Added the dedicated AI control-plane specification and laptop/browser scope | Proposed |
 | 0.1.3 | 2026-12-31 | Project maintainer | Added FCL language architecture and the Fenestra dual-language model | Proposed |
+| 0.1.4 | 2026-12-31 | Implementation pass | Catalogued QA evidence reports (QEMU suite, desktop browser suite, release readiness) | Proposed |

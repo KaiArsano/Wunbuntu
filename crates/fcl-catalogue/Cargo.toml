@@ -1,0 +1,9 @@
+[package]
+name = "fcl-catalogue"
+description = "Fenestra Command Language (FCL) versioned capability catalogue"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }

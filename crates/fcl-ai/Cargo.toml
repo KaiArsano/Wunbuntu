@@ -1,0 +1,17 @@
+[package]
+name = "fcl-ai"
+description = "Fenestra AI control plane: natural-language to FCL planning and user-controlled memory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "fenestra-ai"
+path = "src/main.rs"
+
+[dependencies]
+fcl = { path = "../fcl" }
+fcl-catalogue = { path = "../fcl-catalogue" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }

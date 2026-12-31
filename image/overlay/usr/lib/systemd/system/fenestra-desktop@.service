@@ -1,0 +1,25 @@
+# Fenestra desktop shell server: serves the web desktop and bridges it to the
+# user's broker over the user's own Unix socket. Unprivileged.
+[Unit]
+Description=Fenestra desktop shell for %i
+After=network.target fenestra-broker@%i.service
+Wants=fenestra-broker@%i.service
+
+[Service]
+Type=simple
+User=%i
+ExecStart=/usr/bin/fenestra-desktop --port 8080 --socket /run/fenestra/%i/broker.sock
+RuntimeDirectory=fenestra/%i
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

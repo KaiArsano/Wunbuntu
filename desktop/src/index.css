@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--accent:#0f7bd7;--bg:#e8eef4;--surface:rgba(248,250,252,.92);--surface2:rgba(255,255,255,.72);--card:rgba(255,255,255,.78);--text:#17202a;--muted:#5b6b7a;--line:rgba(20,40,60,.14);--hover:rgba(20,60,100,.08);--shadow:0 18px 50px rgba(10,30,55,.35)}
+[data-theme="dark"]{--bg:#10161d;--surface:rgba(28,36,46,.92);--surface2:rgba(38,48,60,.75);--card:rgba(255,255,255,.07);--text:#eef4f9;--muted:#a7b6c4;--line:rgba(255,255,255,.14);--hover:rgba(255,255,255,.10);--shadow:0 18px 50px rgba(0,0,0,.55)}
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0}
+/* Original Fenestra asset policy (WUN-UI-015): no proprietary fonts. The stack
+   prefers the open Inter/Noto/DejaVu families shipped with the desktop. */
+body{font-family:"Inter","Noto Sans","DejaVu Sans",system-ui,-apple-system,"Helvetica Neue",sans-serif;color:var(--text);overflow:hidden}
+/* Keyboard accessibility: visible focus for every interactive control (WUN-COMP-031). */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+/* Respect the reduced-motion preference across Fenestra surfaces (WUN-COMP-035). */
+@media (prefers-reduced-motion:reduce){.pop,.fadein,.slidein{animation:none!important}*{transition-duration:.01ms!important}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--text)}
+.acrylic{background:var(--surface);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--line);box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.hoverable:hover{background:var(--hover)}
+.scrollthin::-webkit-scrollbar{width:9px;height:9px}
+.scrollthin::-webkit-scrollbar-thumb{background:rgba(120,140,160,.45);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.pop{animation:pop .18s ease both}
+.fadein{animation:fadein .25s ease both}
+.slidein{animation:slidein .22s ease both}
+@media (max-width:640px){.fen-win{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0!important}}
+input[type="range"]{accent-color:var(--accent)}
+select{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 8px;max-width:100%}
+.field{background:var(--card);border:1px solid var(--line);border-bottom:2px solid var(--accent);border-radius:7px;padding:8px 11px;outline:none;width:100%}
+.field:focus{border-color:var(--accent)}
+.btn{background:var(--accent);color:#fff;border-radius:8px;padding:7px 14px;font-weight:600}
+.btn:hover{filter:brightness(1.1)}
+.btn2{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-weight:600}
+.btn2:hover{background:var(--hover)}
+
+/* Desktop preference switches (Settings → Appearance / Accessibility). */
+[data-motion="reduce"] .pop,[data-motion="reduce"] .fadein,[data-motion="reduce"] .slidein{animation:none!important}
+[data-motion="reduce"] *{transition-duration:.01ms!important}
+[data-transparency="off"] .acrylic{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f3f6f9}
+[data-theme="dark"][data-transparency="off"] .acrylic{background:#1c2430}
+[data-night="1"] body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rgba(255,150,50,.14);z-index:200}

@@ -6,9 +6,30 @@ The project combines mature Linux infrastructure with Fenestra-owned integration
 
 ## Project status
 
-**Status:** Specification-first; the Fenestra OS implementation has not started. The maintainer reports that laptop/browser-control code already exists; it is awaiting inventory, security review and an integration decision.
+**Status:** Implementation in progress — a first bootable core image and the AI control plane exist. This is a pre-alpha engineering milestone, not a release; most MUST capabilities in the [capability matrix](docs/Compatibility/feature-coverage-matrix.md) are not implemented yet. The per-capability state, evidence and limitations are tracked honestly in the [release readiness report](docs/qa/release-readiness.md).
 
-The current work establishes the system boundaries, technical baseline, subsystem specifications, build approach, and verification gates. A specification being present does not mean its subsystem is implemented, tested, or released.
+What exists today (all runtime evidence is QEMU/TCG emulator evidence, see [docs/qa](docs/qa)):
+
+- **A rootless, reproducible x86-64 UEFI disk image build** (`image/`) from verified Ubuntu 26.04 LTS packages: OVMF → Ubuntu-signed shim → signed GRUB → hand-built initramfs → systemd → PAM console login, booting to a login prompt in under a minute under software emulation, with NetworkManager DHCP, working `sudo` and no failed units.
+- **The Fenestra control plane in Rust** (`crates/`): the FCL lexer, parser and type checker; a versioned catalogue of 111 typed commands in 16 domains; the policy broker (per-capability grants, risk tiers R0–R3, single-use digest-bound approvals, scoped `@ref` handles, a stop control, argument-free audit); typed adapters; a rule-based planner; and user-controlled memory that refuses credentials. 68 unit tests, `clippy -D warnings` clean.
+- **A narrow privileged boundary** (`helper/`): a setuid C helper with a fixed operation set — the only root path — reachable solely through a grant plus a consumed approval and group-gated to the broker's user.
+- **A web desktop** (`desktop/`, React + Vite) served by `fenestra-desktop` with a per-boot token. Every fact it shows is read from the system through FCL and every action is policy-checked; it has no simulated boot, lock screen or invented apps.
+- **Formal models** (`formal/`): Dafny proofs for the approval state machine, capability policy and memory lifecycle (37 verified obligations), with a documented mapping to the implementation.
+- **Acceptance suites** (`tests/qemu/`): a serial-console QEMU suite and a headless-browser desktop suite, both publishing reports under `docs/qa/`.
+
+Not yet available: an installer, the KDE Plasma desktop session, Secure Boot and disk-encryption testing, browser control, a model-backed planner, and hardware evidence. Nothing here should be installed on or relied upon for a daily-use machine yet.
+
+### Build and test
+
+```sh
+cargo build --release --workspace && cargo test --workspace          # control plane
+(cd desktop && npm ci && npm run build)                              # web desktop
+python3 image/resolve_packages.py && python3 image/build_image.py     # disk image (rootless, no KVM needed)
+python3 tests/qemu/suite.py                                          # QEMU/UEFI acceptance
+python3 tests/qemu/desktop_gui.py                                    # browser-driven desktop test
+```
+
+See [docs/Build/implementation-notes.md](docs/Build/implementation-notes.md) for toolchain pins and the package/build details.
 
 ## Product direction
 

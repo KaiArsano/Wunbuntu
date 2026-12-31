@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/fcl",
+  "crates/fcl-catalogue",
+  "crates/fcl-broker",
+  "crates/fcl-adapters",
+  "crates/fcl-ai",
+  "crates/fcl-desktop",
+  "crates/fenestra-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+uuid = { version = "1.11", features = ["v4", "serde"] }
+tokio = { version = "1.41", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "net", "time", "fs"] }
+libc = "0.2"
+
+[profile.release]
+opt-level = 2
+debug = false
+strip = true

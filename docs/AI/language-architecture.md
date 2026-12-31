@@ -1,7 +1,7 @@
 # Fenestra Language Architecture
 
 **Status:** Proposed design  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Purpose:** Define the two language surfaces that make Fenestra AI-native.
 
 ## The principle
@@ -92,19 +92,47 @@ A request to create a transaction in a website can compile to a sequence that op
 
 ## 3. Command model
 
-### Minimal grammar
+### Grammar (version 1, implemented)
 
-FCL is deliberately line-oriented. A minimal first grammar is:
+FCL is deliberately line-oriented. The grammar below is the complete grammar
+implemented by `crates/fcl`; every production is defined (the original draft
+left `target`, `value`, `typed_reference` and `typed_value` implicit):
 
 ```ebnf
-program        = command, { newline, command } ;
-command        = open_command | domain_command ;
-open_command   = "open", ("app" | "cli" | "file" | "settings" | "browser"), target, { option } ;
-domain_command = domain, verb, { argument } ;
-domain         = "app" | "browser" | "system" | "process" | "device" | "network" | "storage" | "power" | "settings" | "file" ;
-option         = identifier, value ;
-argument       = quoted_string | typed_reference | typed_value ;
+program         = { [ comment | blank ], command, newline } ;
+comment         = "#", { any } ;                         (* not inside a string *)
+command         = open_command | domain_command ;
+open_command    = "open", open_kind, target, { option } ;
+open_kind       = "app" | "cli" | "file" | "settings" | "browser" ;
+target          = word | quoted_string ;
+domain_command  = domain, verb, { argument }, { option } ;
+domain          = "app" | "browser" | "system" | "process" | "service" | "user" | "window"
+                | "device" | "network" | "storage" | "power" | "settings" | "file"
+                | "update" | "recovery" | "diagnostics" ;
+option          = "--as", identifier ;                   (* names the produced reference *)
+argument        = quoted_string | word | typed_reference | typed_value ;
+typed_reference = "@", identifier ;                      (* must be produced by an earlier command *)
+typed_value     = integer | boolean ;
+word            = path | identifier | url ;              (* a path, a key, a number, an enum value, ... *)
 ```
+
+An argument's concrete type is fixed by the command catalogue entry, not by
+the token: for example `browser fill @description "Office supplies"` requires
+a *quoted string* for the value, while `file copy ~/a.pdf ~/b.pdf` requires
+two *path* tokens, and `settings set display.brightness 60` requires a typed
+value that the settings adapter validates against the key's schema. Quoted
+strings are data; they are never re-parsed as commands.
+
+The `open` forms are syntax sugar for catalogue commands and are canonicalised
+by the parser: `open app X` → `app.open X`, `open cli X` → `app.open X`,
+`open file P` → `file.open P`, `open settings P` → `settings.open P`,
+`open browser P` → `browser.select P`. The canonical form is what the broker,
+the audit log and approval digests see, so a plan can be approved in either
+syntax with identical effect.
+
+The full list of registered `domain.verb` pairs, their argument schemas, risk
+tiers and capability scopes is the [command catalogue](command-catalogue.md),
+generated from `crates/fcl-catalogue`.
 
 A first parser should reject unknown verbs, excess or missing arguments, unquoted values where a string is required, and references that are expired or from another scope. Strings are never interpreted as shell fragments. The catalogue supplies the concrete schema for each domain/verb pair.
 
@@ -112,7 +140,8 @@ Every FCL line is parsed into a canonical typed operation:
 
 ```
 Command {
-  domain: App | Browser | File | System | Device | Network | Storage | Power | Settings,
+  domain: App | Browser | System | Process | Service | User | Window | Device | Network
+         | Storage | Power | Settings | File | Update | Recovery | Diagnostics,
   operation: registered_operation_id,
   arguments: schema_checked_values,
   resource_scope: explicit_or_user_selected_scope,
@@ -168,3 +197,4 @@ Fenestra stays usable without AI. The Unix-like shell and ordinary desktop/brows
 | Version | Date | Author | Summary | Approval |
 |---|---|---|---|---|
 | 0.1.0 | 2026-12-31 | Project maintainer | Initial Fenestra dual-language design | Proposed |
+| 0.1.1 | 2026-12-31 | Fenestra implementation | Completed the grammar (defined every production, added service/user/window/update/recovery/diagnostics domains, `--as` option, canonicalisation of `open` forms); aligned the Command model; added command-catalogue reference | Proposed |
