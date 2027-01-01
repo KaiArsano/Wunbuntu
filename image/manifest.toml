@@ -1,0 +1,67 @@
+# Fenestra build manifest — WUN-BUILD-001 (base release, architecture, sources, versions)
+#
+# Every image build declares its inputs here. Package versions are resolved from
+# the signed Ubuntu indexes at build time and recorded verbatim in
+# build/package-manifest.json (the image's package manifest / SBOM input).
+
+[release]
+product = "Fenestra"
+version = "0.1.0"
+suite_name = "Ubuntu 26.04 LTS (resolute)"
+suites = ["resolute", "resolute-updates", "resolute-security"]
+components = ["main", "universe"]
+arch = "amd64"
+mirror = "http://archive.ubuntu.com/ubuntu"
+# Ubuntu Archive Automatic Signing Key (2018) — verified by fingerprint.
+key_fingerprint = "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+# ubuntu-keyring 2023.11.28.1build1, SHA256 as listed in the signed Packages index.
+keyring_sha256 = "c377ccf26964f4c206c05c0bc7adb708e031beb919bb9a0ff63af983d064cd66"
+keyring_url = "http://archive.ubuntu.com/ubuntu/pool/main/u/ubuntu-keyring/ubuntu-keyring_2023.11.28.1build1_all.deb"
+
+[packages]
+# Core runtime profile: Ubuntu base user space, systemd, kernel, NetworkManager.
+# Verified in QEMU/UEFI by tests/qemu (see docs/qa/qemu-boot-report.md).
+roots = [
+  "systemd", "systemd-sysv", "libpam-systemd", "libpam-runtime", "libpam-modules",
+  # Ubuntu Essential set (not a dependency of anything, so listed explicitly).
+  "libc-bin", "debianutils", "perl-base", "hostname", "ncurses-bin", "bash-completion",
+  "bash", "coreutils", "util-linux", "login", "passwd", "sudo",
+  "procps", "iproute2", "kmod", "e2fsprogs", "dpkg", "apt", "ubuntu-keyring",
+  "nano", "less", "grep", "sed", "mawk", "findutils", "gzip", "tar", "xz-utils",
+  "ca-certificates", "tzdata", "busybox-initramfs",
+  "linux-image-generic",
+  # Boot chain inherited from Ubuntu (WUN-BOOT-002): shim + signed GRUB.
+  "shim-signed", "grub-efi-amd64-signed",
+  "network-manager", "openssh-client", "dbus", "iputils-ping",
+]
+# Dependencies that are intentionally not shipped in the core image. These are
+# documented limitations, not silently dropped packages.
+ignore_missing = []
+# Core profile: the Ubuntu kernel image depends on ~650 MB of split
+# linux-firmware-* packages. A QEMU virtio machine needs none of them, so the
+# verified core image excludes them explicitly (recorded in the package
+# manifest). The desktop profile below keeps the full firmware set.
+exclude = ["linux-firmware-*"]
+
+[profiles.desktop]
+# Declared but NOT verified in this environment: KDE Plasma 6 / Wayland session
+# matching ADR-0001. Requires hardware acceleration (or very long TCG boots)
+# and several GB of download; see docs/Build/implementation-notes.md.
+description = "KDE Plasma 6 desktop session (Kubuntu 26.04 stack)"
+extra_roots = [
+  "kde-plasma-desktop", "plasma-workspace-wayland", "sddm", "xdg-desktop-portal",
+  "xdg-desktop-portal-kde", "pipewire", "pipewire-pulse", "wireplumber",
+  "flatpak", "plasma-discover-backend-flatpak", "firefox", "konsole", "dolphin",
+  "ark", "gwenview", "kcalc", "kate", "spectacle", "okular", "ffmpeg", "linux-firmware",
+]
+verified = false
+
+[toolchain]
+# WUN-BUILD-002: pinned host toolchain versions (see rust-toolchain.toml for Rust).
+rust = "1.101.0"
+qemu = "10.0.13"
+grub = "2.12"
+ovmf = "2025.02"        # Debian 13 ovmf package
+python = "3.12"
+dafny = "4.10.0"
+dotnet_sdk = "8.0"

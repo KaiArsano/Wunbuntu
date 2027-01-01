@@ -1,0 +1,131 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  rust:
+    name: Rust format, lint, tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          # Fetch the branch by name: the PR merge commit is not reliably
+          # fetchable by raw SHA in the first minutes after a push.
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  formal:
+    name: Dafny verification (WUN-FORMAL-004, WUN-QA-005)
+    runs-on: ubuntu-latest
+    steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          # Fetch the branch by name: the PR merge commit is not reliably
+          # fetchable by raw SHA in the first minutes after a push.
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet tool install --global dafny --version 4.10.0
+      - name: Fetch Z3 4.12.1
+        run: |
+          curl -sSL -o z3.zip https://github.com/Z3Prover/z3/releases/download/z3-4.12.1/z3-4.12.1-x64-glibc-2.35.zip
+          python3 -c "import zipfile; zipfile.ZipFile('z3.zip').extractall('$HOME/z3')"
+          chmod +x $HOME/z3/z3-4.12.1-x64-glibc-2.35/bin/z3
+      - name: Verify models
+        run: |
+          export PATH=$HOME/z3/z3-4.12.1-x64-glibc-2.35/bin:$HOME/.dotnet/tools:$PATH
+          for f in formal/*.dfy; do dafny verify --cores:1 "$f"; done
+
+  desktop:
+    name: Web desktop type-check and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          # Fetch the branch by name: the PR merge commit is not reliably
+          # fetchable by raw SHA in the first minutes after a push.
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+        working-directory: desktop
+      - run: npx tsc --noEmit -p tsconfig.json
+        working-directory: desktop
+      - run: npm run build
+        working-directory: desktop
+
+  image:
+    name: Image build and QEMU/UEFI boot test (WUN-BUILD-006, WUN-QA-002)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          # Fetch the branch by name: the PR merge commit is not reliably
+          # fetchable by raw SHA in the first minutes after a push.
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf xorriso mtools dosfstools e2fsprogs fakeroot busybox-static gpgv gnupg openssl
+      - name: Resolve packages (signed Ubuntu archive)
+        run: |
+          mkdir -p ~/fenestra-cache
+          curl -sSL -o ~/fenestra-cache/ubuntu-keyring.deb http://archive.ubuntu.com/ubuntu/pool/main/u/ubuntu-keyring/ubuntu-keyring_2023.11.28.1build1_all.deb
+          python3 image/resolve_packages.py --manifest image/manifest.toml --work build/pkg --keyring-deb ~/fenestra-cache/ubuntu-keyring.deb
+      - name: Build first-party binaries
+        run: cargo build --release --workspace
+      - name: Build web desktop
+        run: npm ci --no-audit --no-fund && npm run build
+        working-directory: desktop
+      - name: Assemble image
+        run: python3 image/build_image.py
+      - name: Boot test (TCG, no KVM)
+        run: |
+          export HOSTTOOLS=/   # system prefix: OVMF and QEMU data live under /usr/share
+          python3 tests/qemu/suite.py --report build/out/qemu-test-report.json --markdown docs/qa/qemu-test-report.md --skip-reboot
+      - name: Web desktop browser test (headless Chromium, WUN-UI-001)
+        run: |
+          export HOSTTOOLS=/   # system prefix: OVMF and QEMU data live under /usr/share
+          npm install -g agent-browser >/dev/null && agent-browser install --with-deps >/dev/null
+          python3 tests/qemu/desktop_gui.py --skip-reboot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-and-evidence
+          path: |
+            build/out/SHA256SUMS
+            build/out/*-sbom.cdx.json
+            build/out/qemu-test-report.json
+            build/out/desktop-gui-report.json
+            build/out/gui/*.png
+            build/out/*-provenance.json
+            build/out/qemu-test-report.json
+            build/vmtest/serial.log

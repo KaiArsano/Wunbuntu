@@ -1,0 +1,15 @@
+[package]
+name = "fcl-broker"
+description = "Fenestra policy broker: grants, risk tiers, exact-action approvals, audit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fcl = { path = "../fcl" }
+fcl-catalogue = { path = "../fcl-catalogue" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+libc = { workspace = true }
+sha2 = "0.10"

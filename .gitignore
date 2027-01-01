@@ -1,0 +1,9 @@
+/target
+/build/
+desktop/node_modules/
+desktop/dist/
+__pycache__/
+*.pyc
+*.img
+*.qcow2
+.DS_Store

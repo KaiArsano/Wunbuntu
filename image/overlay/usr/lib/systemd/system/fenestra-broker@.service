@@ -1,0 +1,29 @@
+# Fenestra policy broker — one unprivileged instance per user (WUN-SVC-001).
+# It never runs as root; privileged operations go through the narrow helper.
+[Unit]
+Description=Fenestra policy broker for %i
+Documentation=https://github.com/KaiArsano/Wunbuntu/blob/main/docs/Services/specification.md
+After=network.target dbus.service NetworkManager.service
+Wants=dbus.service
+
+[Service]
+Type=simple
+User=%i
+ExecStart=/usr/bin/fenestra-broker --socket /run/fenestra/%i/broker.sock --state /var/lib/fenestra/%i --audit /var/log/fenestra/%i/audit.log
+RuntimeDirectory=fenestra/%i
+RuntimeDirectoryPreserve=yes
+StateDirectory=fenestra/%i
+LogsDirectory=fenestra/%i
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=no
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+Environment=FENESTRA_HOME=%h
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[package]
+name = "fcl"
+description = "Fenestra Command Language: lexer, parser, type checker and canonical AST"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fcl-catalogue = { path = "../fcl-catalogue" }
+serde = { workspace = true }
+serde_json = { workspace = true }
