@@ -18,6 +18,8 @@ jobs:
     name: Rust format, lint, tests
     runs-on: ubuntu-latest
     steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
         with:
           # Fetch the branch by name: the PR merge commit is not reliably
@@ -34,6 +36,8 @@ jobs:
     name: Dafny verification (WUN-FORMAL-004, WUN-QA-005)
     runs-on: ubuntu-latest
     steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
         with:
           # Fetch the branch by name: the PR merge commit is not reliably
@@ -57,6 +61,8 @@ jobs:
     name: Web desktop type-check and build
     runs-on: ubuntu-latest
     steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
         with:
           # Fetch the branch by name: the PR merge commit is not reliably
@@ -77,6 +83,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
+      - name: This repository uses SHA-256 object IDs
+        run: git config --global init.defaultObjectFormat sha256
       - uses: actions/checkout@v4
         with:
           # Fetch the branch by name: the PR merge commit is not reliably
