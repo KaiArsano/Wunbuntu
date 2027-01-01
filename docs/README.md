@@ -96,7 +96,7 @@ Do not label a subsystem implemented merely because its specification is approve
 - Cross-subsystem interface changes update every affected specification in the same change or linked coordinated pull requests.
 - Upstream code is integrated through package sources, patches, or documented forks; preserve licence and provenance.
 - No untracked binary blobs, downloaded executables, credentials, API tokens, or machine-specific paths in source control.
-- Build outputs and generated artefacts are not committed unless a specification explicitly requires them.
+- Build outputs and generated artefacts are not committed unless a specification explicitly requires them. Maintainer-approved exception (2027-01-01): the Linux kernel binary package is vendored under `vendor/` so a clone is self-contained; larger binaries (kernel modules, the full package set, the disk image) are published as release assets instead — see `vendor/README.md`.
 
 ## 7. Open decisions
 

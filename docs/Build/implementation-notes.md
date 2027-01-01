@@ -91,6 +91,16 @@ replicates the ones that matter for a bootable, login-capable system:
 - Image assembly copies zero blocks as holes so a 4 GiB image needs about
   0.5 GiB on the build host.
 
+## Where the binaries live
+
+Source lives in git; the 214 Ubuntu packages the image is assembled from are
+normally re-fetched at build time and verified by SHA-256
+(`vendor/ubuntu-package-manifest.json`). On the maintainer's instruction the
+kernel image package is also committed under `vendor/kernel/`; the kernel
+modules package (161.8 MB), the complete package set (266 MB) and the built
+disk image are published as GitHub release assets because git on GitHub
+rejects files over 100 MB.
+
 ## Secure Boot and encryption status (WUN-BOOT-002/006, WUN-SEC-012)
 
 The boot chain is Ubuntu's shim + Canonical-signed GRUB, loaded by OVMF.

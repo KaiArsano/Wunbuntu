@@ -15,7 +15,11 @@ image's CycloneDX SBOM (`build/out/*-sbom.cdx.json`) and the build's package
 manifest (`image/manifest.toml` is resolved by `image/resolve_packages.py`).
 
 The kernel, shim and GRUB binaries are the Ubuntu-signed builds; their
-signatures are preserved. No Microsoft Windows code, assets or documentation
+signatures are preserved. The kernel image package is also vendored in
+`vendor/kernel/` and the complete package set is published as a release asset;
+both are unmodified Ubuntu binaries under their upstream licences (the Linux
+kernel is GPL-2.0, sources at the versions recorded in
+`vendor/ubuntu-package-manifest.json`). No Microsoft Windows code, assets or documentation
 are included.
 
 ## Build-time and development tools

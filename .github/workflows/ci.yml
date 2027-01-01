@@ -85,11 +85,11 @@ jobs:
         run: python3 image/build_image.py
       - name: Boot test (TCG, no KVM)
         run: |
-          export HOSTTOOLS=/usr
+          export HOSTTOOLS=/   # system prefix: OVMF and QEMU data live under /usr/share
           python3 tests/qemu/suite.py --report build/out/qemu-test-report.json --markdown docs/qa/qemu-test-report.md --skip-reboot
       - name: Web desktop browser test (headless Chromium, WUN-UI-001)
         run: |
-          export HOSTTOOLS=/usr
+          export HOSTTOOLS=/   # system prefix: OVMF and QEMU data live under /usr/share
           npm install -g agent-browser >/dev/null && agent-browser install --with-deps >/dev/null
           python3 tests/qemu/desktop_gui.py --skip-reboot
       - uses: actions/upload-artifact@v4
