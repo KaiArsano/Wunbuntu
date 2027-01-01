@@ -140,6 +140,29 @@ menuentry "Fenestra {version} (recovery mode — previous kernels)" --class fene
 HELPER_REL = "/usr/libexec/fenestra-privileged-helper"
 
 
+def verify_symlinks(img, rootfs):
+    """Every symlink in the source tree must still be a symlink in the image.
+
+    debugfs `sif <path> mode` silently turns a symlink into a regular file whose
+    block-pointer field holds the target text; the kernel then aborts the
+    journal the first time that path is used. Walk all symlinks and refuse to
+    package the image if any of them changed type."""
+    import re
+    links = ["/" + p.relative_to(rootfs).as_posix() for p in rootfs.rglob("*")
+             if p.is_symlink() and not any(ch in str(p) for ch in ' "\t\n')]
+    script = Path(img).with_suffix(".links")
+    script.write_text("\n".join(f"stat {l}" for l in links) + "\n")
+    r = subprocess.run(["debugfs", "-f", str(script), str(img)], capture_output=True, text=True)
+    script.unlink()
+    types = re.findall(r"Inode:\s+\d+\s+Type:\s+(\w+)", r.stdout)
+    if len(types) != len(links):
+        sys.exit(f"symlink check could not read every symlink ({len(types)}/{len(links)}):\n{r.stderr[-800:]}")
+    bad = [l for l, t in zip(links, types) if t != "symlink"]
+    if bad:
+        sys.exit(f"symlinks damaged in the filesystem image: {bad[:10]}")
+    print(f"symlinks intact: {len(links)} checked")
+
+
 def ensure_merged_usr(rootfs):
     """Ubuntu is merged-usr: /lib, /bin, /sbin and /lib64 are symlinks into
     /usr. A package extracted before base-files that ships a path under one of
@@ -230,7 +253,15 @@ def restore_privileged_modes(img, work):
                        ("/usr/bin/chsh", 0o4755), ("/usr/bin/chfn", 0o4755), ("/usr/bin/gpasswd", 0o4755), ("/usr/bin/newgrp", 0o4755),
                        ("/usr/bin/chage", 0o2755), ("/usr/bin/expiry", 0o2755), ("/usr/bin/wall", 0o2755), ("/usr/bin/write", 0o2755),
                        ("/usr/bin/mount", 0o4755), ("/usr/bin/umount", 0o4755), ("/usr/sbin/unix_chkpwd", 0o4755)]:
-        if (work / "rootfs" / path.lstrip("/")).exists():
+        # Never touch a symlink: debugfs `sif <path> mode` would turn it into a
+        # regular file whose block pointer holds the target text, and the kernel
+        # then aborts the journal on first use. Use lexists/islink rather than
+        # Path.exists(), which follows absolute link targets on the BUILD host
+        # (/usr/bin/sudo -> /etc/alternatives/sudo exists on an Ubuntu host but
+        # not on a Debian one, which is why this only broke in CI). The real
+        # target (sudo.ws) already carries its setuid bit from the package list.
+        target = work / "rootfs" / path.lstrip("/")
+        if os.path.lexists(target) and not os.path.islink(target):
             lines.append(f"sif {path} mode 0{0o100000 | mode:o}")
     # Fenestra's own helper is setuid root, executable only through its group.
     lines.append("sif /usr/libexec/fenestra-privileged-helper mode 0104750")
@@ -554,6 +585,12 @@ def main():
     run(["rm", "-f", str(root_img)])
     run(["mke2fs", "-q", "-F", "-d", str(rootfs), "-t", "ext4", "-L", "FENESTRA", "-U", root_uuid, "-E", "lazy_itable_init=0", str(root_img), f"{args.size_mb - 512}M"])
     fix_ownership(root_img, rootfs)
+    verify_symlinks(root_img, rootfs)
+    # Never package a damaged filesystem: e2fsck must come back clean (WUN-STOR-001).
+    fsck = subprocess.run(["e2fsck", "-f", "-n", str(root_img)], capture_output=True, text=True)
+    print(fsck.stdout.strip().splitlines()[-1] if fsck.stdout.strip() else "e2fsck: no output")
+    if fsck.returncode != 0:
+        sys.exit(f"e2fsck reported problems (rc={fsck.returncode}) in the root filesystem image:\n{fsck.stdout}\n{fsck.stderr}")
     disk = out / f"fenestra-core-{version}-amd64.img"
     run(["rm", "-f", str(disk)])
     run(["truncate", "-s", f"{args.size_mb}M", str(disk)])
@@ -574,7 +611,10 @@ def main():
                     fh.write(chunk)
                 pos += len(chunk)
     esp.unlink()
-    root_img.unlink()
+    if os.environ.get("FENESTRA_KEEP_ROOT_IMG"):
+        print(f"kept {root_img} for filesystem checking")
+    else:
+        root_img.unlink()
     # sparse the image
     run(["fallocate", "-d", str(disk)])
 
