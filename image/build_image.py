@@ -451,8 +451,10 @@ def main():
     (etc / "systemd/system/display-manager.service").unlink(missing_ok=True)
     # locale
     (etc / "default/locale").write_text("LANG=\"C.UTF-8\"\n")
-    # skel + home
-    shutil.copytree(ROOT / "image/overlay/etc/skel", rootfs / "home/fenestra", dirs_exist_ok=True)
+    # skel + home (git cannot store an empty skeleton directory, so tolerate its absence)
+    skel = ROOT / "image/overlay/etc/skel"
+    if skel.is_dir():
+        shutil.copytree(skel, rootfs / "home/fenestra", dirs_exist_ok=True)
     for d in ["Desktop", "Documents", "Downloads", "Music", "Pictures", "Public", "Templates", "Videos"]:
         (rootfs / "home/fenestra" / d).mkdir(parents=True, exist_ok=True)
     (rootfs / "home/fenestra/Desktop/Welcome to Fenestra.txt").write_text(
